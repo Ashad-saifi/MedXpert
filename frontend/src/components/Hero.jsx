@@ -1,130 +1,157 @@
-import React from 'react';
-import doctorImg from '../assets/hero-doctor.png';
+import React, { useState } from 'react';
 
-/**
- * Hero Component
- * Displays the healthcare taglines, statistics highlights, Call-to-actions,
- * and renders the expert doctor layout.
- */
-export default function Hero() {
-  const handleScrollToContact = (e) => {
+export default function Hero({ onSearch }) {
+  const [specialty, setSpecialty] = useState('');
+
+  const specialtiesList = [
+    'General Medicine',
+    'Cardiology',
+    'Radiology & Imaging',
+    'Neurology',
+    'Orthopedics',
+    'Endocrinology',
+    'Pediatrics',
+    'Dental Care',
+    'Dermatology',
+  ];
+
+  const handleSearch = (e) => {
     e.preventDefault();
-    const element = document.getElementById('contact');
+    if (onSearch) {
+      onSearch({ specialty, location: '' });
+    }
+    const element = document.getElementById('doctors');
     if (element) {
-      const yOffset = -80;
+      const yOffset = -76;
       const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      window.scrollTo({ top: y, behavior: 'auto' });
+    }
+  };
+
+  const handleQuickSpecialty = (spec) => {
+    setSpecialty(spec);
+    if (onSearch) {
+      onSearch({ specialty: spec, location: '' });
+    }
+    const element = document.getElementById('doctors');
+    if (element) {
+      const yOffset = -76;
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'auto' });
+    }
+  };
+
+  const handleScrollTo = (e, id) => {
+    e.preventDefault();
+    const element = document.getElementById(id);
+    if (element) {
+      const yOffset = -76;
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'auto' });
     }
   };
 
   return (
-    <section
-      id="home"
-      className="relative pt-32 pb-20 md:pt-40 md:pb-28 bg-gradient-to-br from-blue-50 via-white to-sky-50/40 overflow-hidden"
-    >
-      {/* Decorative Blur Spheres */}
-      <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[60%] rounded-full bg-blue-400/10 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[50%] rounded-full bg-sky-400/10 blur-[100px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-          {/* Hero Doctor Column (Left side) */}
-          <div className="lg:col-span-5 relative w-full flex justify-center lg:justify-start order-first lg:order-none animate-fadeIn">
-            {/* Backdrop Blur circle */}
-            <div className="absolute inset-0 m-auto w-[90%] h-[90%] rounded-full bg-blue-600/5 blur-[40px] pointer-events-none" />
-
-            {/* Image frame */}
-            <div className="relative border-4 border-white shadow-2xl rounded-3xl overflow-hidden max-w-sm sm:max-w-md w-full bg-gradient-to-b from-blue-100/50 to-white/90">
-              <img
-                src={doctorImg}
-                alt="Expert Doctor"
-                className="w-full h-auto object-cover object-center transform hover:scale-102 transition-transform duration-300"
-              />
-
-              {/* Doctor Status overlay card */}
-              <div className="absolute bottom-4 left-4 right-4 bg-slate-900/90 backdrop-blur-md rounded-2xl p-4 shadow-2xl border border-slate-700/50">
-                <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 flex-shrink-0 animate-pulse">
-                    <span className="text-xs">🟢</span>
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-cyan-400 uppercase tracking-wider">Instant Teleconsultation</p>
-                    <p className="text-sm font-extrabold text-white">Doctors Online Right Now</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Hero Content Column (Right side) */}
-          <div className="lg:col-span-7 space-y-6 md:space-y-8 text-center lg:text-left animate-fadeIn">
-
-            {/* Health indicators pill */}
-            <div className="inline-flex items-center space-x-2 bg-orange-50 border border-orange-200/60 rounded-full px-4 py-1.5 shadow-sm">
-              <span className="flex h-2.5 w-2.5 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-500"></span>
-              </span>
-              <span className="text-xs font-bold text-orange-800 tracking-wide uppercase">
-                Smart Digital Telemedicine
-              </span>
-            </div>
-
-            {/* Main Heading */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 leading-tight tracking-tight">
-              Compassionate Care,<br />
-              <span className="bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">
-                Smart Technology.
-              </span>
-            </h1>
-
-            {/* Description */}
-            <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              Connect with leading healthcare specialists instantly, manage secure EHR records, and book online appointments. Get expert medical consultation from the comfort of your home, 24/7.
+    <div id="home" className="bg-white pt-20 md:pt-28 pb-16 md:pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-start">
+          
+          <div className="lg:col-span-7 space-y-5">
+            
+            <p className="text-xs text-slate-500 uppercase tracking-wider font-medium">
+              Book a consultation · Video or in-clinic · Digital prescriptions
             </p>
 
-            {/* Actions CTA buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              <a
-                href="#contact"
-                onClick={handleScrollToContact}
-                className="w-full sm:w-auto text-center bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-8 py-4 rounded-full shadow-lg shadow-orange-500/20 hover:shadow-orange-500/35 hover:-translate-y-0.5 transition-all duration-200"
-              >
-                Book Appointment
-              </a>
-              <a
-                href="#about"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="w-full sm:w-auto text-center border border-slate-300 hover:border-orange-500 bg-white hover:bg-slate-50 text-slate-700 hover:text-orange-600 font-bold text-lg px-8 py-4 rounded-full transition-all duration-200"
-              >
-                Learn More
-              </a>
+            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-tight tracking-tight text-slate-950">
+              Find a specialist <br />
+              and book an appointment
+            </h1>
+
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl font-normal">
+              Choose from 15+ specialties. See real availability. Book in 2 minutes. 
+              Your prescription and records stay in your account.
+            </p>
+
+            <form onSubmit={handleSearch} className="pt-1 max-w-xl">
+              <div className="bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col sm:flex-row items-stretch overflow-hidden">
+                
+                <div className="flex-1 w-full relative flex items-center px-4 py-3 border-r border-slate-200 sm:border-r">
+                  <svg className="w-5 h-5 text-slate-400 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                  <select
+                    value={specialty}
+                    onChange={(e) => setSpecialty(e.target.value)}
+                    className="w-full bg-transparent text-slate-900 text-base font-medium focus:outline-none cursor-pointer appearance-none"
+                  >
+                    <option value="" className="text-slate-500">What kind of doctor do you need?</option>
+                    {specialtiesList.map((item) => (
+                      <option key={item} value={item} className="text-slate-900">{item}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-8 py-3.5 transition-colors duration-150 flex-shrink-0"
+                >
+                  Search
+                </button>
+
+              </div>
+            </form>
+
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="text-slate-400">Common searches:</span>
+              {['Cardiology', 'Pediatrics', 'Orthopedics', 'Dermatology'].map((spec) => (
+                <button
+                  key={spec}
+                  type="button"
+                  onClick={() => handleQuickSpecialty(spec)}
+                  className="text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-md border border-slate-200 transition-colors duration-150"
+                >
+                  {spec}
+                </button>
+              ))}
             </div>
 
-            {/* Stats Row */}
-            <div className="pt-8 border-t border-slate-100 grid grid-cols-3 gap-6 max-w-lg mx-auto lg:mx-0">
-              <div>
-                <p className="text-3xl font-extrabold text-blue-900">12k+</p>
-                <p className="text-sm font-semibold text-slate-500">Happy Patients</p>
-              </div>
-              <div>
-                <p className="text-3xl font-extrabold text-blue-900">150+</p>
-                <p className="text-sm font-semibold text-slate-500">Expert Doctors</p>
-              </div>
-              <div>
-                <p className="text-3xl font-extrabold text-blue-900">99.8%</p>
-                <p className="text-sm font-semibold text-slate-500">Uptime Rating</p>
+          </div>
+
+          <div className="lg:col-span-5 hidden lg:block">
+            <div className="aspect-[4/3] rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center p-6">
+              <div className="text-center text-slate-500 max-w-sm">
+                <svg className="w-16 h-16 mx-auto mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <p className="text-base font-medium text-slate-700">Doctor photos coming soon</p>
+                <p className="text-sm text-slate-500 mt-1">We're adding verified profile photos for each specialist</p>
               </div>
             </div>
-
           </div>
 
         </div>
+
+        <div className="mt-14 pt-8 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
+          <div className="pl-1">
+            <p className="text-lg font-semibold text-slate-900">15+</p>
+            <p className="text-sm text-slate-500 mt-0.5">Specialties available</p>
+          </div>
+          <div className="pl-1">
+            <p className="text-lg font-semibold text-slate-900">2 min</p>
+            <p className="text-sm text-slate-500 mt-0.5">Average booking time</p>
+          </div>
+          <div className="pl-1">
+            <p className="text-lg font-semibold text-slate-900">Digital</p>
+            <p className="text-sm text-slate-500 mt-0.5">Prescriptions & records</p>
+          </div>
+          <div className="pl-1">
+            <p className="text-lg font-semibold text-slate-900">Verified</p>
+            <p className="text-sm text-slate-500 mt-0.5">Board-certified doctors</p>
+          </div>
+        </div>
+
       </div>
-    </section>
+    </div>
   );
 }

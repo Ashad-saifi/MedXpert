@@ -53,6 +53,27 @@ const appointmentSchema = new mongoose.Schema({
         enum: ["Confirmed", "Pending", "Cancelled", "Completed"],
         default: "Confirmed"
     },
+    paymentStatus: {
+        type: String,
+        enum: ["Pending", "Paid", "Refunded", "Exempt"],
+        default: "Pending"
+    },
+    paymentId: {
+        type: String,
+        default: ""
+    },
+    consultationFee: {
+        type: Number,
+        default: 0
+    },
+    amountPaid: {
+        type: Number,
+        default: 0
+    },
+    paymentMethod: {
+        type: String,
+        default: "UPI"
+    },
     reason: {
         type: String
     }

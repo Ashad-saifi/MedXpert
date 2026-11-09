@@ -5,6 +5,36 @@ import React, { useState } from 'react';
  * Renders the custom forms for logging in (Patient/Doctor/Admin) and signing up.
  * Supports credential autofilling for demo purposes and redirects successfully to /medxpert.html.
  */
+const WarningIcon = () => (
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+  </svg>
+);
+
+const CheckIcon = () => (
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
+  </svg>
+);
+
+const PatientIcon = () => (
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+  </svg>
+);
+
+const DoctorIcon = () => (
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+  </svg>
+);
+
+const ShieldIcon = () => (
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+  </svg>
+);
+
 export default function LoginModal({ isOpen, onClose }) {
   const [isSignUp, setIsSignUp] = useState(false);
   const [role, setRole] = useState('patient');
@@ -20,11 +50,13 @@ export default function LoginModal({ isOpen, onClose }) {
 
   const handleAutofill = (selectedRole) => {
     setRole(selectedRole);
-    setPassword('');
+    setPassword('password123');
     if (selectedRole === 'patient') {
       setEmail('saifiashad649@gmail.com');
     } else if (selectedRole === 'doctor') {
       setEmail('umaprajapati759@gmail.com');
+    } else if (selectedRole === 'admin') {
+      setEmail('admin@medxpert.com');
     }
   };
 
@@ -86,10 +118,14 @@ export default function LoginModal({ isOpen, onClose }) {
       setSuccessMsg('Authentication Successful! Redirecting to MedXpert portals...');
       setLoading(false);
 
-      // Redirect to the vanilla app portals (medxpert.html)
       setTimeout(() => {
-        window.location.href = '/medxpert.html';
-      }, 1500);
+        if (role === 'admin') {
+          window.location.hash = '#/admin/dashboard';
+          window.location.reload();
+        } else {
+          window.location.href = '/medxpert.html';
+        }
+      }, 1000);
     } catch (err) {
       setErrorMsg(err.message || 'Something went wrong. Please check if the server is running.');
       setLoading(false);
@@ -159,13 +195,15 @@ export default function LoginModal({ isOpen, onClose }) {
 
           {/* Error and Success alerts */}
           {errorMsg && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-2.5 rounded-xl text-xs font-semibold mb-4">
-              ⚠️ {errorMsg}
+            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-2.5 rounded-xl text-xs font-semibold mb-4 flex items-center gap-2">
+              <WarningIcon />
+              <span>{errorMsg}</span>
             </div>
           )}
           {successMsg && (
-            <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-2.5 rounded-xl text-xs font-semibold mb-4 animate-pulse">
-              ✓ {successMsg}
+            <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-2.5 rounded-xl text-xs font-semibold mb-4 animate-pulse flex items-center gap-2">
+              <CheckIcon />
+              <span>{successMsg}</span>
             </div>
           )}
 
@@ -173,20 +211,30 @@ export default function LoginModal({ isOpen, onClose }) {
           {!isSignUp && (
             <div className="mb-6 bg-blue-50/50 border border-blue-100 rounded-xl p-3">
               <p className="text-xs text-blue-800 font-bold mb-2">Autofill Demo Credentials:</p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => handleAutofill('patient')}
-                  className="bg-white border border-blue-200 text-blue-700 font-bold py-1.5 px-2 rounded-lg text-2xs hover:bg-blue-50 transition-colors duration-150 text-center"
+                  className="bg-white border border-blue-200 text-blue-700 font-bold py-1.5 px-2 rounded-lg text-2xs hover:bg-blue-50 transition-colors duration-150 text-center flex items-center justify-center gap-1.5"
                 >
-                  🧑‍💼 Patient
+                  <PatientIcon />
+                  <span>Patient</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleAutofill('doctor')}
-                  className="bg-white border border-blue-200 text-blue-700 font-bold py-1.5 px-2 rounded-lg text-2xs hover:bg-blue-50 transition-colors duration-150 text-center"
+                  className="bg-white border border-blue-200 text-blue-700 font-bold py-1.5 px-2 rounded-lg text-2xs hover:bg-blue-50 transition-colors duration-150 text-center flex items-center justify-center gap-1.5"
                 >
-                  👨‍⚕️ Doctor
+                  <DoctorIcon />
+                  <span>Doctor</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleAutofill('admin')}
+                  className="bg-white border border-blue-200 text-blue-700 font-bold py-1.5 px-2 rounded-lg text-2xs hover:bg-blue-50 transition-colors duration-150 text-center flex items-center justify-center gap-1.5"
+                >
+                  <ShieldIcon />
+                  <span>Admin</span>
                 </button>
               </div>
             </div>
@@ -204,6 +252,7 @@ export default function LoginModal({ isOpen, onClose }) {
               >
                 <option value="patient">Patient Portal</option>
                 <option value="doctor">Doctor Dashboard</option>
+                <option value="admin">Admin Portal</option>
               </select>
             </div>
 

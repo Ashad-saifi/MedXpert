@@ -16,6 +16,7 @@ import reportRoutes from './routes/reportRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
+import paymentRoutes from './routes/paymentRoutes.js';
 import { loginUser } from './controllers/userController.js';
 
 import { loginRateLimiter } from './middleware/authMiddleware.js';
@@ -77,6 +78,7 @@ app.use("/api/reports", reportRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/payments", paymentRoutes);
 
 // Serve static files from the React frontend build if available
 const distPath = fs.existsSync(path.join(__dirname, '../dist')) 

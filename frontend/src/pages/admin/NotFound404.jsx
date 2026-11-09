@@ -9,7 +9,7 @@ export default function NotFound404({ onGoHome }) {
       <div className="w-16 h-16 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-3xl mb-4 text-blue-600">
         🩺
       </div>
-      <h1 className="text-2xl font-bold text-slate-900 mb-1">404 – Page Not Found</h1>
+      <h1 className="text-2xl font-bold text-slate-900 mb-1">404 - Page Not Found</h1>
       <p className="text-xs text-slate-500 max-w-sm mb-6">
         The administrative view or resource you are looking for does not exist or has been moved.
       </p>

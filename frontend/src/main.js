@@ -145,6 +145,10 @@ function initEventListeners() {
   // Landing login triggers
   document.getElementById('btn-patient-login')?.addEventListener('click', () => openLogin('patient'));
   document.getElementById('btn-doctor-login')?.addEventListener('click', () => openLogin('doctor'));
+  document.getElementById('btn-admin-login')?.addEventListener('click', () => openLogin('admin'));
+  document.getElementById('btn-quick-patient')?.addEventListener('click', () => openLogin('patient'));
+  document.getElementById('btn-quick-doctor')?.addEventListener('click', () => openLogin('doctor'));
+  document.getElementById('btn-quick-admin')?.addEventListener('click', () => openLogin('admin'));
 
   // Login controls
   document.getElementById('btn-do-login')?.addEventListener('click', doLogin);
@@ -834,7 +838,7 @@ function openLogin(role) {
   const emailInput = document.getElementById('loginEmail');
   const pwdInput = document.getElementById('loginPwd');
   if (emailInput && pwdInput) {
-    pwdInput.value = '';
+    pwdInput.value = 'password123';
     if (role === 'patient') {
       emailInput.value = 'saifiashad649@gmail.com';
     } else if (role === 'doctor') {

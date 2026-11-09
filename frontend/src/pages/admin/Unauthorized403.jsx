@@ -21,7 +21,7 @@ export default function Unauthorized403({ userRole = 'user' }) {
         🛡️
       </div>
       <h1 className="text-3xl font-extrabold tracking-tight text-white mb-2 font-sans">
-        403 – Unauthorized Access
+        403 - Unauthorized Access
       </h1>
       <p className="text-sm text-slate-400 max-w-md mb-6 leading-relaxed">
         Access to the MedXpert Admin Portal is restricted strictly to verified hospital administrators.

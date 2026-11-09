@@ -459,33 +459,33 @@ export default function Medical3DModel() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full max-w-[360px] h-[360px] flex items-center justify-center bg-gradient-to-tr from-slate-950 via-slate-900 to-sky-950/80 rounded-3xl border-2 border-cyan-500/25 hover:border-cyan-400/40 shadow-[0_0_35px_rgba(6,182,212,0.15)] overflow-hidden group transition-all duration-300"
+      className="relative w-full max-w-[360px] h-[360px] flex items-center justify-center bg-gradient-to-tr from-slate-900 via-blue-950 to-indigo-950 rounded-3xl border-2 border-blue-400/30 hover:border-blue-400/60 shadow-[0_12px_40px_rgba(29,78,216,0.18)] overflow-hidden group transition-all duration-300"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
       {/* Background patterns */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.16)_0%,transparent_70%)] pointer-events-none" />
-      <div className="absolute top-4 left-4 right-4 bottom-4 rounded-2xl border border-sky-500/10 pointer-events-none group-hover:border-sky-400/25 transition-colors duration-300" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.25)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute top-4 left-4 right-4 bottom-4 rounded-2xl border border-blue-400/15 pointer-events-none group-hover:border-blue-400/30 transition-colors duration-300" />
       
       {/* Glow highlight streak */}
-      <div className="absolute top-0 left-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-0 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
 
       {/* Canvas */}
       <canvas ref={canvasRef} className="relative z-10 block cursor-grab active:cursor-grabbing" style={{ width: '320px', height: '320px' }} />
 
       {/* Telemetry overlays */}
-      <div className="absolute top-5 left-5 z-20 font-mono text-[9px] text-sky-400/60 select-none">
+      <div className="absolute top-5 left-5 z-20 font-mono text-[9px] text-blue-300 select-none">
         <div className="flex items-center space-x-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-          <p className="tracking-widest">DR_BOT_3D // ONLINE</p>
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+          <p className="tracking-widest font-bold">DR_BOT_3D // ONLINE</p>
         </div>
-        <p className="text-slate-500 font-semibold tracking-wider mt-0.5">TRACKING ACTIVE</p>
+        <p className="text-slate-400 font-semibold tracking-wider mt-0.5">TRACKING ACTIVE</p>
       </div>
 
-      <div className="absolute bottom-5 right-5 z-20 font-mono text-[9px] text-orange-400/50 select-none text-right">
-        <p className="tracking-wider">ENGINE: RADIAL_PARALLAX</p>
-        <p className="text-slate-500">HOVER & INTERACT</p>
+      <div className="absolute bottom-5 right-5 z-20 font-mono text-[9px] text-sky-300 select-none text-right">
+        <p className="tracking-wider font-semibold">ENGINE: RADIAL_PARALLAX</p>
+        <p className="text-slate-400">HOVER & INTERACT</p>
       </div>
     </div>
   );

@@ -1,109 +1,105 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
-/**
- * Navbar Component
- * Renders the responsive header menu, logo branding, anchors links,
- * and handles scrolling offsets for smooth section transitions.
- */
-export default function Navbar({ onOpenLogin }) {
+export default function Navbar({ onOpenLogin, onOpenRegister }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
 
-  // Add shadow and border on scroll
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const navLinks = [
+    { name: 'Doctors', target: 'doctors' },
+    { name: 'Specialties', target: 'services' },
+    { name: 'How It Works', target: 'how-it-works' },
+    { name: 'About', target: 'about' },
+    { name: 'Contact', target: 'contact' },
+  ];
 
   const handleScrollTo = (e, id) => {
     e.preventDefault();
     const element = document.getElementById(id);
     if (element) {
-      const yOffset = -80; 
+      const yOffset = -72;
       const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      window.scrollTo({ top: y, behavior: 'auto' });
     }
     setIsOpen(false);
   };
 
-  const navLinks = [
-    { name: 'Home', target: 'home' },
-    { name: 'About', target: 'about' },
-    { name: 'Services', target: 'services' },
-    { name: 'Doctors', target: 'doctors' },
-    { name: 'Contact', target: 'contact' },
-  ];
+  const handleLoginClick = () => {
+    if (onOpenLogin) onOpenLogin();
+    else window.location.hash = '#/login';
+  };
+
+  const handleRegisterClick = () => {
+    if (onOpenRegister) onOpenRegister();
+    else window.location.hash = '#/login';
+  };
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-md py-4'
-          : 'bg-transparent py-6'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+    <header className="sticky top-0 z-50 bg-white border-b border-slate-200">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+        <div className="flex items-center justify-between h-16">
           
-          {/* Logo Name */}
           <a
             href="#home"
             onClick={(e) => handleScrollTo(e, 'home')}
-            className="flex items-center space-x-2 text-2xl font-bold tracking-tight text-blue-900 group"
+            className="flex items-center gap-2 select-none"
+            aria-label="MedXpert Home"
           >
-            <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center text-white shadow-md shadow-orange-500/20 group-hover:scale-105 transition-transform duration-200">
-              <span className="text-xl">X</span>
-            </div>
-            <span className="font-extrabold text-blue-900">
-              Med<span className="text-orange-500">X</span>pert
+            <span className="text-2xl font-bold text-slate-900 tracking-tight">
+              Med<span className="text-slate-600">X</span>pert
             </span>
           </a>
 
-          {/* Desktop Nav Items */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-6">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={`#${link.target}`}
                 onClick={(e) => handleScrollTo(e, link.target)}
-                className="text-base font-semibold text-slate-600 hover:text-orange-500 transition-colors duration-200"
+                className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors duration-150"
               >
                 {link.name}
               </a>
             ))}
           </div>
 
-          {/* Action Trigger Buttons */}
           <div className="hidden md:flex items-center gap-3">
             <button
-              onClick={() => { window.location.hash = '#/admin/login'; }}
-              className="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-4 py-2.5 rounded-full transition-all duration-200 flex items-center gap-1.5"
+              onClick={handleLoginClick}
+              className="text-sm font-medium text-slate-600 hover:text-slate-900 px-4 py-2 rounded-md hover:bg-slate-100 border border-slate-200 transition-colors"
             >
-              <span>🛡️</span> Admin Portal
+              Login
             </button>
+
             <button
-              onClick={onOpenLogin}
-              className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-2.5 rounded-full shadow-lg shadow-orange-500/10 hover:shadow-orange-500/20 hover:-translate-y-0.5 transition-all duration-200"
+              onClick={handleRegisterClick}
+              className="text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 px-5 py-2 rounded-md transition-colors"
             >
-              Login / Signup
+              Sign Up
+            </button>
+
+            <button
+              onClick={() => {
+                const el = document.getElementById('contact');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="text-sm font-semibold text-white bg-orange-500 hover:bg-orange-600 px-5 py-2 rounded-md transition-colors"
+            >
+              Book Appointment
             </button>
           </div>
 
-          {/* Mobile Hambuger Button */}
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex items-center gap-2">
+            <button
+              onClick={handleLoginClick}
+              className="text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 px-4 py-2 rounded-md"
+            >
+              Login
+            </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-slate-600 hover:text-blue-600 p-2 focus:outline-none"
+              className="p-2 rounded-md text-slate-500 hover:text-slate-700 hover:bg-slate-100"
               aria-label="Toggle menu"
             >
-              <svg className="h-6 w-6 fill-none stroke-current" viewBox="0 0 24 24">
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 {isOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                 ) : (
@@ -112,35 +108,54 @@ export default function Navbar({ onOpenLogin }) {
               </svg>
             </button>
           </div>
-        </div>
-      </div>
 
-      {/* Mobile Drawer Menu */}
+        </div>
+      </nav>
+
       {isOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-md border-b border-slate-100 py-4 px-6 absolute top-full left-0 right-0 shadow-lg animate-fadeIn">
-          <div className="flex flex-col space-y-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={`#${link.target}`}
-                onClick={(e) => handleScrollTo(e, link.target)}
-                className="text-base font-semibold text-slate-700 hover:text-orange-500 transition-colors duration-150 py-2 border-b border-slate-50"
-              >
-                {link.name}
-              </a>
-            ))}
+        <div className="md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-1">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={`#${link.target}`}
+              onClick={(e) => handleScrollTo(e, link.target)}
+              className="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+            >
+              {link.name}
+            </a>
+          ))}
+          <div className="pt-3 border-t border-slate-200 flex flex-col gap-2">
             <button
               onClick={() => {
                 setIsOpen(false);
-                onOpenLogin();
+                handleLoginClick();
               }}
-              className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-full text-center shadow-md shadow-orange-500/10 transition-colors duration-150"
+              className="w-full text-sm font-medium text-slate-600 hover:text-slate-900 px-3 py-2.5 rounded-md hover:bg-slate-100 border border-slate-200 text-left"
             >
-              Login / Signup
+              Login
+            </button>
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                handleRegisterClick();
+              }}
+              className="w-full text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 px-4 py-2.5 rounded-md text-left"
+            >
+              Sign Up
+            </button>
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                const el = document.getElementById('contact');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="w-full text-sm font-semibold text-white bg-orange-500 hover:bg-orange-600 px-4 py-2.5 rounded-md text-left"
+            >
+              Book Appointment
             </button>
           </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

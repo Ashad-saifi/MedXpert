@@ -131,6 +131,16 @@ const registerUser = async (req, res) => {
             action: 'register'
         });
 
+        if (user.role === 'doctor') {
+            broadcastGlobalEvent({
+                type: 'db-sync',
+                entity: 'doctor',
+                action: 'create',
+                doctorId: profile ? profile.id : null,
+                message: `New doctor registered: ${user.name}`
+            });
+        }
+
         res.status(201).json({
             user: {
                 id: user._id,

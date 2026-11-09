@@ -5,7 +5,7 @@ import AdminLayout from './pages/admin/AdminLayout.jsx';
 
 /**
  * App Root Component
- * Coordinates routing between Public Landing Page, Admin Login, and Admin Portal.
+ * Coordinates routing between Public Landing Page, Admin Portal, and MedXpert Application Portals.
  */
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState(() => {
@@ -13,6 +13,10 @@ export default function App() {
     const path = window.location.pathname;
     if (hash.includes('admin/login') || path === '/admin/login') return 'admin-login';
     if (hash.includes('admin') || path.startsWith('/admin')) return 'admin-portal';
+    if (hash.includes('patient') || hash.includes('doctor')) {
+      window.location.href = '/medxpert.html';
+      return 'landing';
+    }
     return 'landing';
   });
 
@@ -24,6 +28,8 @@ export default function App() {
         setCurrentRoute('admin-login');
       } else if (hash.includes('admin') || path.startsWith('/admin')) {
         setCurrentRoute('admin-portal');
+      } else if (hash.includes('patient') || hash.includes('doctor') || hash.includes('login')) {
+        window.location.href = '/medxpert.html';
       } else {
         setCurrentRoute('landing');
       }

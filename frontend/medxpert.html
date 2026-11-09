@@ -43,6 +43,11 @@
           <h3>Doctor Dashboard</h3>
           <p>Manage patients, consultations & prescriptions</p>
         </div>
+        <div class="role-card" id="btn-admin-login">
+          <div class="icon">🛡️</div>
+          <h3>Admin Portal</h3>
+          <p>Manage users, doctors, logs & system settings</p>
+        </div>
       </div>
     </div>
     <div class="land-footer">© 2026 MedXpert · MIT License · Smart Healthcare Platform</div>
@@ -59,6 +64,13 @@
         <span>Med<span style="color: #f97316;">X</span>pert</span>
       </div>
       <div class="login-sub" id="loginSubtitle">Patient Login</div>
+
+      <!-- Quick Role Selectors -->
+      <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem;">
+        <button type="button" class="btn btn-sm" id="btn-quick-patient" style="flex:1; justify-content:center; font-size:0.8rem; padding:0.4rem 0.5rem; border:1px solid var(--border); border-radius:8px; background:var(--surface);">🧑‍💼 Patient</button>
+        <button type="button" class="btn btn-sm" id="btn-quick-doctor" style="flex:1; justify-content:center; font-size:0.8rem; padding:0.4rem 0.5rem; border:1px solid var(--border); border-radius:8px; background:var(--surface);">👨‍⚕️ Doctor</button>
+        <button type="button" class="btn btn-sm" id="btn-quick-admin" style="flex:1; justify-content:center; font-size:0.8rem; padding:0.4rem 0.5rem; border:1px solid var(--border); border-radius:8px; background:var(--surface);">🛡️ Admin</button>
+      </div>
 
       <!-- Tab Switcher for Sign In / Sign Up -->
       <div class="login-tabs" style="display: flex; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border);">
