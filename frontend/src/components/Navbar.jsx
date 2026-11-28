@@ -33,28 +33,31 @@ export default function Navbar({ onOpenLogin, onOpenRegister }) {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-slate-200">
+    <header className="sticky top-0 z-50 bg-[#f7f7f2]/95 backdrop-blur-none border-b border-[#d8ddd4]">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
         <div className="flex items-center justify-between h-16">
           
           <a
             href="#home"
             onClick={(e) => handleScrollTo(e, 'home')}
-            className="flex items-center gap-2 select-none"
+            className="flex items-center gap-2 select-none group"
             aria-label="MedXpert Home"
           >
-            <span className="text-2xl font-bold text-slate-900 tracking-tight">
-              Med<span className="text-slate-600">X</span>pert
+            <div className="w-9 h-9 rounded-md bg-[#2f5148] flex items-center justify-center text-white font-black text-lg shadow-sm group-hover:bg-[#243f38] transition-colors">
+              M
+            </div>
+            <span className="text-2xl font-black text-[#40534e] tracking-tight">
+              Med<span className="text-[#a85e43] mx-0.5 text-lg font-black">X</span>pert
             </span>
           </a>
 
-          <div className="hidden lg:flex items-center space-x-6">
+          <div className="hidden lg:flex items-center space-x-7">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={`#${link.target}`}
                 onClick={(e) => handleScrollTo(e, link.target)}
-                className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors duration-150"
+                className="text-sm font-semibold text-[#526866] hover:text-[#0f766e] transition-colors duration-150 relative py-1 hover:after:w-full after:w-0 after:h-0.5 after:bg-[#0f766e] after:absolute after:bottom-0 after:left-0 after:transition-all"
               >
                 {link.name}
               </a>
@@ -64,14 +67,14 @@ export default function Navbar({ onOpenLogin, onOpenRegister }) {
           <div className="hidden md:flex items-center gap-3">
             <button
               onClick={handleLoginClick}
-              className="text-sm font-medium text-slate-600 hover:text-slate-900 px-4 py-2 rounded-md hover:bg-slate-100 border border-slate-200 transition-colors"
+              className="text-sm font-semibold text-[#31504d] hover:text-[#2f5148] px-4 py-2 rounded-md hover:bg-[#edf1eb] border border-[#d1d8ce] hover:border-[#bdcbbf] transition-colors"
             >
               Login
             </button>
 
             <button
               onClick={handleRegisterClick}
-              className="text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 px-5 py-2 rounded-md transition-colors"
+              className="text-sm font-bold text-white bg-[#263f39] hover:bg-[#1d332e] px-5 py-2.5 rounded-md shadow-xs transition-colors"
             >
               Sign Up
             </button>
@@ -81,7 +84,7 @@ export default function Navbar({ onOpenLogin, onOpenRegister }) {
                 const el = document.getElementById('contact');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="text-sm font-semibold text-white bg-orange-500 hover:bg-orange-600 px-5 py-2 rounded-md transition-colors"
+              className="text-sm font-bold text-white bg-[#a85e43] hover:bg-[#945139] px-5 py-2.5 rounded-md transition-colors"
             >
               Book Appointment
             </button>

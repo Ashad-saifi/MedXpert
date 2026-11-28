@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
+import Icon from './Icon.jsx';
 
 export default function Hero({ onSearch }) {
   const [specialty, setSpecialty] = useState('');
 
-  const specialtiesList = [
+  const specialties = [
     'General Medicine',
     'Cardiology',
     'Radiology & Imaging',
@@ -15,143 +16,119 @@ export default function Hero({ onSearch }) {
     'Dermatology',
   ];
 
-  const handleSearch = (e) => {
-    e.preventDefault();
-    if (onSearch) {
-      onSearch({ specialty, location: '' });
-    }
-    const element = document.getElementById('doctors');
-    if (element) {
-      const yOffset = -76;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'auto' });
-    }
+  const handleSearch = (event) => {
+    event.preventDefault();
+    if (onSearch) onSearch({ specialty, location: '' });
+    document.getElementById('doctors')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const handleQuickSpecialty = (spec) => {
-    setSpecialty(spec);
-    if (onSearch) {
-      onSearch({ specialty: spec, location: '' });
-    }
-    const element = document.getElementById('doctors');
-    if (element) {
-      const yOffset = -76;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'auto' });
-    }
-  };
-
-  const handleScrollTo = (e, id) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -76;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'auto' });
-    }
+  const handleQuickSpecialty = (name) => {
+    setSpecialty(name);
+    if (onSearch) onSearch({ specialty: name, location: '' });
+    document.getElementById('doctors')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <div id="home" className="bg-white pt-20 md:pt-28 pb-16 md:pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-start">
-          
-          <div className="lg:col-span-7 space-y-5">
-            
-            <p className="text-xs text-slate-500 uppercase tracking-wider font-medium">
-              Book a consultation · Video or in-clinic · Digital prescriptions
+    <section id="home" className="bg-[#edf1e8] border-b border-[#d6ddd2]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-7">
+            <p className="text-sm font-bold text-[#526d63] mb-5">
+              Medical appointments, in person or by video
             </p>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-tight tracking-tight text-slate-950">
-              Find a specialist <br />
-              and book an appointment
+            <h1 className="text-4xl sm:text-5xl lg:text-[56px] leading-[1.08] font-bold tracking-tight text-[#23352f] max-w-3xl">
+              Find a specialist and book an appointment
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl font-normal">
-              Choose from 15+ specialties. See real availability. Book in 2 minutes. 
-              Your prescription and records stay in your account.
+            <p className="mt-6 text-lg leading-8 text-[#5d6965] max-w-2xl">
+              Search verified specialties, review available appointment options, and choose a consultation format that works for you.
             </p>
 
-            <form onSubmit={handleSearch} className="pt-1 max-w-xl">
-              <div className="bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col sm:flex-row items-stretch overflow-hidden">
-                
-                <div className="flex-1 w-full relative flex items-center px-4 py-3 border-r border-slate-200 sm:border-r">
-                  <svg className="w-5 h-5 text-slate-400 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
+            <form onSubmit={handleSearch} className="mt-8 max-w-2xl">
+              <div className="bg-white border border-[#ccd6ce] rounded-lg p-2 flex flex-col sm:flex-row gap-2">
+                <div className="flex-1 flex items-center px-3">
+                  <Icon name="search" className="w-5 h-5 text-[#527266] mr-3 flex-shrink-0" />
+                  <label className="sr-only" htmlFor="hero-specialty">Specialty</label>
                   <select
+                    id="hero-specialty"
                     value={specialty}
-                    onChange={(e) => setSpecialty(e.target.value)}
-                    className="w-full bg-transparent text-slate-900 text-base font-medium focus:outline-none cursor-pointer appearance-none"
+                    onChange={(event) => setSpecialty(event.target.value)}
+                    className="w-full py-3 bg-transparent text-[#23352f] font-semibold focus:outline-none"
                   >
-                    <option value="" className="text-slate-500">What kind of doctor do you need?</option>
-                    {specialtiesList.map((item) => (
-                      <option key={item} value={item} className="text-slate-900">{item}</option>
+                    <option value="">Select a specialty</option>
+                    {specialties.map((item) => (
+                      <option key={item} value={item}>{item}</option>
                     ))}
                   </select>
                 </div>
-
                 <button
                   type="submit"
-                  className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-8 py-3.5 transition-colors duration-150 flex-shrink-0"
+                  className="sm:w-auto bg-[#2f5148] hover:bg-[#243f38] text-white text-sm font-bold px-6 py-3 rounded-md transition-colors flex items-center justify-center gap-2"
                 >
-                  Search
+                  <span>Search doctors</span>
+                  <Icon name="search" className="w-4 h-4" />
                 </button>
-
               </div>
             </form>
 
-            <div className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-slate-400">Common searches:</span>
-              {['Cardiology', 'Pediatrics', 'Orthopedics', 'Dermatology'].map((spec) => (
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold text-[#77827e] mr-1">Popular specialties</span>
+              {['Cardiology', 'Pediatrics', 'Orthopedics', 'Dermatology', 'Neurology'].map((name) => (
                 <button
-                  key={spec}
+                  key={name}
                   type="button"
-                  onClick={() => handleQuickSpecialty(spec)}
-                  className="text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-md border border-slate-200 transition-colors duration-150"
+                  onClick={() => handleQuickSpecialty(name)}
+                  className="px-3 py-2 rounded-md border border-[#cfd7d1] bg-white text-sm font-semibold text-[#40534e] hover:border-[#789087] hover:text-[#405e56] transition-colors"
                 >
-                  {spec}
+                  {name}
                 </button>
               ))}
             </div>
-
           </div>
 
-          <div className="lg:col-span-5 hidden lg:block">
-            <div className="aspect-[4/3] rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center p-6">
-              <div className="text-center text-slate-500 max-w-sm">
-                <svg className="w-16 h-16 mx-auto mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-                <p className="text-base font-medium text-slate-700">Doctor photos coming soon</p>
-                <p className="text-sm text-slate-500 mt-1">We're adding verified profile photos for each specialist</p>
+          <div className="lg:col-span-5">
+            <div className="border border-[#d2d9d2] rounded-lg bg-[#fbfcf8] p-6">
+              <div className="border-b border-[#e3e7e1] pb-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#78847f]">Consultation options</p>
+                <h2 className="mt-2 text-xl font-bold text-[#23352f]">Choose the care format that fits</h2>
+              </div>
+
+              <div className="divide-y divide-[#e8ebe6]">
+                <div className="py-5 flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-md border border-[#cad7d0] bg-[#edf2ed] text-[#527266] flex items-center justify-center flex-shrink-0">
+                    <Icon name="calendar" className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-[#23352f]">In-clinic visit</h3>
+                    <p className="mt-1 text-sm leading-6 text-[#69756f]">View an available time and book with the listed specialist.</p>
+                  </div>
+                </div>
+
+                <div className="py-5 flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-md border border-[#d9cfc5] bg-[#f4eee8] text-[#9a664d] flex items-center justify-center flex-shrink-0">
+                    <Icon name="phone" className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-[#23352f]">Video consultation</h3>
+                    <p className="mt-1 text-sm leading-6 text-[#69756f]">Consult remotely when the doctor offers this option.</p>
+                  </div>
+                </div>
+
+                <div className="py-5 flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-md border border-[#cad7d0] bg-[#edf2ed] text-[#527266] flex items-center justify-center flex-shrink-0">
+                    <Icon name="records" className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-[#23352f]">Digital records</h3>
+                    <p className="mt-1 text-sm leading-6 text-[#69756f]">Keep appointments, prescriptions, and relevant records in one account.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-
         </div>
-
-        <div className="mt-14 pt-8 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
-          <div className="pl-1">
-            <p className="text-lg font-semibold text-slate-900">15+</p>
-            <p className="text-sm text-slate-500 mt-0.5">Specialties available</p>
-          </div>
-          <div className="pl-1">
-            <p className="text-lg font-semibold text-slate-900">2 min</p>
-            <p className="text-sm text-slate-500 mt-0.5">Average booking time</p>
-          </div>
-          <div className="pl-1">
-            <p className="text-lg font-semibold text-slate-900">Digital</p>
-            <p className="text-sm text-slate-500 mt-0.5">Prescriptions & records</p>
-          </div>
-          <div className="pl-1">
-            <p className="text-lg font-semibold text-slate-900">Verified</p>
-            <p className="text-sm text-slate-500 mt-0.5">Board-certified doctors</p>
-          </div>
-        </div>
-
       </div>
-    </div>
+    </section>
   );
 }

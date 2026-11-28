@@ -10,6 +10,7 @@ export default function Contact({ selectedDoctor, onOpenPayment }) {
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (selectedDoctor) {
@@ -24,9 +25,10 @@ export default function Contact({ selectedDoctor, onOpenPayment }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.phone) {
-      alert('Please fill in Name, Email, and Phone number.');
+      setError('Complete your name, email, and phone number before submitting.');
       return;
     }
+    setError('');
     setLoading(true);
     try {
       const response = await fetch('/api/contact', {
@@ -44,7 +46,7 @@ export default function Contact({ selectedDoctor, onOpenPayment }) {
         setFormData({ name: '', email: '', phone: '', specialty: 'General Medicine', message: '' });
       }, 4000);
     } catch (err) {
-      alert(err.message || 'Something went wrong. Please check if the server is running.');
+      setError(err.message || 'We could not submit your request. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -74,23 +76,21 @@ export default function Contact({ selectedDoctor, onOpenPayment }) {
             <address className="text-slate-600 text-sm not-italic leading-relaxed space-y-3">
               <div>
                 <p className="font-medium text-slate-900">Address</p>
-                <p>45 Medical Center Avenue, Sector 12, Delhi, 110001</p>
+                <p>Address available on your appointment confirmation</p>
               </div>
               <div>
                 <p className="font-medium text-slate-900">Phone</p>
-                <p>Emergency: +91 1800 234 5678</p>
-                <p>General: +91 011 2345 6789</p>
+                <a className="block hover:text-slate-900" href="tel:112">Emergency services: 112</a>
               </div>
               <div>
                 <p className="font-medium text-slate-900">Email</p>
-                <p>support@medxpert.com</p>
-                <p>appointments@medxpert.com</p>
+                <a className="block hover:text-slate-900" href="mailto:support@medxpert.com">support@medxpert.com</a>
+                <a className="block hover:text-slate-900" href="mailto:appointments@medxpert.com">appointments@medxpert.com</a>
               </div>
               <div>
                 <p className="font-medium text-slate-900">Hours</p>
                 <p>Mon–Sat: 8am–8pm</p>
                 <p>Sun: 10am–4pm</p>
-                <p>Emergency: 24/7</p>
               </div>
             </address>
           </div>
@@ -107,11 +107,16 @@ export default function Contact({ selectedDoctor, onOpenPayment }) {
                 </svg>
                 <h4 className="text-lg font-semibold text-slate-900">Request Sent</h4>
                 <p className="text-slate-600 text-sm">
-                  Thank you, <strong>{formData.name}</strong>. We'll call you at <strong>{formData.phone}</strong> within 30 minutes to confirm your slot.
+                  Thank you, <strong>{formData.name}</strong>. Your request has been submitted for review.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
+                {error && (
+                  <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+                    {error}
+                  </div>
+                )}
                 
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
@@ -195,7 +200,11 @@ export default function Contact({ selectedDoctor, onOpenPayment }) {
                     type="button"
                     onClick={() => {
                       if (!formData.name || !formData.email || !formData.phone) {
-                        alert('Please enter Name, Email, and Phone number first to proceed to payment.');
+                        setError('Complete your name, email, and phone number before payment.');
+                        return;
+                      }
+                      if (selectedDoctor && (selectedDoctor.availability === 'Offline' || selectedDoctor.status === 'Offline' || selectedDoctor.isOnline === false)) {
+                        setError(`Dr. ${selectedDoctor.name} is currently unavailable for appointment booking. Please choose another specialist.`);
                         return;
                       }
                       if (onOpenPayment) onOpenPayment(formData, selectedDoctor);

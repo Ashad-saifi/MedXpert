@@ -1,4 +1,5 @@
 import React from 'react';
+import Icon from '../Icon.jsx';
 
 /**
  * AdminSidebar Component
@@ -6,34 +7,34 @@ import React from 'react';
  */
 export default function AdminSidebar({ activeTab, setActiveTab, pendingDocsCount = 0, notificationsCount = 0, isCollapsed, setIsCollapsed, onLogout }) {
   const navItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: '📊' },
-    { id: 'patients', label: 'Patients', icon: '🧑‍🤝‍🧑' },
-    { id: 'doctors', label: 'Doctors', icon: '👨‍⚕️' },
-    { id: 'pending-doctors', label: 'Doctor Verification', icon: '🛡️', badge: pendingDocsCount > 0 ? pendingDocsCount : null, badgeColor: 'bg-amber-500' },
-    { id: 'appointments', label: 'Appointments', icon: '📅' },
-    { id: 'medical-records', label: 'Medical Records', icon: '📑' },
-    { id: 'prescriptions', label: 'Prescriptions', icon: '💊' },
-    { id: 'reports', label: 'Reports & Analytics', icon: '📈' },
-    { id: 'notifications', label: 'Notifications', icon: '🔔', badge: notificationsCount > 0 ? notificationsCount : null, badgeColor: 'bg-blue-500' },
-    { id: 'security', label: 'Security Audit Logs', icon: '🔒' },
-    { id: 'settings', label: 'Settings', icon: '⚙️' },
+    { id: 'dashboard', label: 'Dashboard', icon: 'chart' },
+    { id: 'patients', label: 'Patients', icon: 'users' },
+    { id: 'doctors', label: 'Doctors', icon: 'doctor' },
+    { id: 'pending-doctors', label: 'Doctor Verification', icon: 'shieldCheck', badge: pendingDocsCount > 0 ? pendingDocsCount : null, badgeColor: 'bg-amber-500' },
+    { id: 'appointments', label: 'Appointments', icon: 'calendar' },
+    { id: 'medical-records', label: 'Medical Records', icon: 'records' },
+    { id: 'prescriptions', label: 'Prescriptions', icon: 'pill' },
+    { id: 'reports', label: 'Reports & Analytics', icon: 'report' },
+    { id: 'notifications', label: 'Notifications', icon: 'bell', badge: notificationsCount > 0 ? notificationsCount : null, badgeColor: 'bg-blue-500' },
+    { id: 'security', label: 'Security Audit Logs', icon: 'lock' },
+    { id: 'settings', label: 'Settings', icon: 'settings' },
   ];
 
   return (
-    <aside className={`bg-slate-900 text-slate-300 flex flex-col justify-between transition-all duration-300 border-r border-slate-800 ${
+    <aside className={`bg-[#263f39] text-[#e3e9e5] flex flex-col justify-between transition-colors duration-200 border-r border-[#345148] ${
       isCollapsed ? 'w-20' : 'w-64'
     } min-h-screen sticky top-0 z-40`}>
       {/* Brand Header */}
       <div>
         <div className="flex items-center justify-between px-5 py-5 border-b border-slate-800">
           <div className="flex items-center gap-3 overflow-hidden cursor-pointer" onClick={() => setActiveTab('dashboard')}>
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-blue-500/20 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#587a72] to-[#91aaa1] flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-[#263936]/20 shrink-0">
               X
             </div>
             {!isCollapsed && (
               <div className="flex flex-col">
                 <span className="font-extrabold text-white text-base tracking-tight leading-none">
-                  Med<span className="text-cyan-400">Xpert</span>
+                  Med<span className="text-[#5eead4]">Xpert</span>
                 </span>
                 <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 mt-1">Admin Portal</span>
               </div>
@@ -58,12 +59,12 @@ export default function AdminSidebar({ activeTab, setActiveTab, pendingDocsCount
                 onClick={() => setActiveTab(item.id)}
                 className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all group ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
-                    : 'text-slate-400 hover:bg-slate-800/80 hover:text-slate-200'
+                    ? 'bg-[#a85e43] text-white shadow-sm'
+                    : 'text-[#c8d3cd] hover:bg-[#345148] hover:text-white'
                 }`}
                 title={isCollapsed ? item.label : undefined}
               >
-                <span className="text-base shrink-0">{item.icon}</span>
+                <Icon name={item.icon} className="w-5 h-5 shrink-0" />
                 {!isCollapsed && (
                   <span className="flex-1 text-left truncate">{item.label}</span>
                 )}
@@ -85,7 +86,7 @@ export default function AdminSidebar({ activeTab, setActiveTab, pendingDocsCount
           className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 transition-all"
           title={isCollapsed ? 'Logout' : undefined}
         >
-          <span className="text-base shrink-0">🚪</span>
+          <Icon name="logout" className="w-5 h-5 shrink-0" />
           {!isCollapsed && <span className="truncate">Sign Out</span>}
         </button>
       </div>

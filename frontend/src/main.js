@@ -3391,11 +3391,17 @@ function renderDoctorsList() {
   if (bookSelect) bookSelect.innerHTML = '';
 
   doctorsData.forEach(doc => {
+    const isDocOffline = doc.availability === 'Offline' || doc.status === 'Offline';
+
     // 1. Select options for booking appointment
     if (bookSelect && doc.status === 'Active') {
       const opt = document.createElement('option');
       opt.value = doc.id;
-      opt.textContent = `${doc.name} – ${doc.specialty}`;
+      opt.textContent = isDocOffline ? `${doc.name} – ${doc.specialty} (Offline - Unavailable)` : `${doc.name} – ${doc.specialty}`;
+      if (isDocOffline) {
+        opt.disabled = true;
+        opt.style.color = '#94a3b8';
+      }
       bookSelect.appendChild(opt);
     }
 
@@ -3407,7 +3413,7 @@ function renderDoctorsList() {
         : nameParts[0].substring(0, 2) || 'Dr').toUpperCase();
 
       const availabilityStr = doc.availability || (doc.status === 'Active' ? 'Today' : 'Tomorrow');
-      const isOffline = availabilityStr === 'Offline';
+      const isOffline = availabilityStr === 'Offline' || doc.status === 'Offline';
       const statusBadge = isOffline ? 'badge-red' : (availabilityStr.includes('Today') || doc.status === 'Active' ? 'badge-green' : 'badge-yellow');
       const statusText = isOffline ? 'Offline' : (doc.status === 'Active' ? 'Available Today' : 'Tomorrow');
 
@@ -3445,7 +3451,11 @@ function renderDoctorsList() {
           <span>💰 ₹${feeVal}/consult</span>
         </div>
         <div style="display:flex;gap:.5rem;">
-          <button class="btn btn-primary btn-sm" onclick="window.openBookAppointmentModal('${doc.id}')">Book Appointment</button>
+          ${isOffline ? `
+            <button class="btn btn-sm" style="background:#f1f5f9;color:#64748b;border:1px solid #cbd5e1;cursor:not-allowed;" onclick="notify('Dr. ${doc.name} is currently Offline and not accepting appointments.', 'error')" title="Doctor is currently offline">🔴 Offline (Unavailable)</button>
+          ` : `
+            <button class="btn btn-primary btn-sm" onclick="window.openBookAppointmentModal('${doc.id}')">Book Appointment</button>
+          `}
           <button class="btn btn-outline btn-sm" onclick="window.viewDoctorProfile('${doc.id}')">View Profile</button>
         </div>
       `;
@@ -3455,6 +3465,13 @@ function renderDoctorsList() {
 }
 
 function openBookAppointmentModal(docId) {
+  if (docId) {
+    const doc = doctorsData.find(d => d.id === docId);
+    if (doc && (doc.availability === 'Offline' || doc.status === 'Offline')) {
+      notify(`Dr. ${doc.name} is currently Offline and unavailable for appointment booking.`, 'error');
+      return;
+    }
+  }
   openModal('bookApptModal');
   const select = document.getElementById('book-appt-doctor-select');
   if (select && docId) {
@@ -3992,6 +4009,41 @@ function updateDoctorProfileUI() {
   if (feeEl) feeEl.textContent = `₹${profile.fee || ''}`.replace('₹₹', '₹');
   if (availabilityEl) availabilityEl.textContent = profile.availability || 'Available Today';
 
+  // Update Specializations section to strictly show ONLY the doctor's verified core specialization
+  const specContainer = document.getElementById('d-profile-specializations-container');
+  if (specContainer) {
+    const coreSpec = profile.specialty || 'General Medicine';
+    specContainer.innerHTML = `
+      <span class="badge badge-teal" style="font-weight: 700; font-size: 0.85rem; padding: 0.35rem 0.75rem;">
+        🩺 ${coreSpec}
+      </span>
+      <span class="badge badge-blue" style="font-size: 0.75rem; padding: 0.3rem 0.6rem;">
+        Verified Core Specialization
+      </span>
+    `;
+  }
+
+  // Update Availability Schedule Section
+  const schedMonFri = document.getElementById('d-schedule-mon-fri');
+  const schedSat = document.getElementById('d-schedule-sat');
+  const schedSun = document.getElementById('d-schedule-sun');
+  if (schedMonFri) {
+    schedMonFri.textContent = profile.scheduleMonFri || '9:00 AM – 5:00 PM';
+    schedMonFri.style.color = '#ffffff';
+    schedMonFri.style.fontWeight = '600';
+  }
+  if (schedSat) {
+    schedSat.textContent = profile.scheduleSat || '9:00 AM – 1:00 PM';
+    schedSat.style.color = '#ffffff';
+    schedSat.style.fontWeight = '600';
+  }
+  if (schedSun) {
+    const sunVal = profile.scheduleSun || 'Off';
+    schedSun.textContent = sunVal;
+    schedSun.style.fontWeight = '600';
+    schedSun.style.color = sunVal.toLowerCase() === 'off' ? '#f87171' : '#ffffff';
+  }
+
   // Update Topbar Status Toggle Button
   const toggleBtn = document.getElementById('d-availability-toggle');
   if (toggleBtn) {
@@ -3999,12 +4051,14 @@ function updateDoctorProfileUI() {
     toggleBtn.textContent = isOffline ? '🔴 Status: Offline' : '🟢 Status: Online';
     if (isOffline) {
       toggleBtn.style.borderColor = '#ef4444';
-      toggleBtn.style.color = '#ef4444';
-      toggleBtn.style.background = 'rgba(239, 68, 68, 0.05)';
+      toggleBtn.style.color = '#f87171';
+      toggleBtn.style.background = 'rgba(239, 68, 68, 0.15)';
+      toggleBtn.style.fontWeight = '700';
     } else {
       toggleBtn.style.borderColor = '#10b981';
-      toggleBtn.style.color = '#10b981';
-      toggleBtn.style.background = 'rgba(16, 185, 129, 0.05)';
+      toggleBtn.style.color = '#34d399';
+      toggleBtn.style.background = 'rgba(16, 185, 129, 0.15)';
+      toggleBtn.style.fontWeight = '700';
     }
   }
 
@@ -4033,36 +4087,52 @@ function openEditDoctorProfileModal() {
   if (!profile) return;
 
   document.getElementById('edit-d-name').value = profile.name || '';
+  // Specialization is displayed but locked
   document.getElementById('edit-d-specialty').value = profile.specialty || '';
   document.getElementById('edit-d-degree').value = profile.degree || '';
   document.getElementById('edit-d-exp').value = profile.exp || '';
   document.getElementById('edit-d-fee').value = profile.fee || '';
   document.getElementById('edit-d-license').value = profile.license || '';
   document.getElementById('edit-d-hospital').value = profile.hospital || '';
-  document.getElementById('edit-d-availability').value = profile.availability || '';
+  document.getElementById('edit-d-availability').value = profile.availability || 'Available Today';
+
+  if (document.getElementById('edit-d-schedule-mon-fri')) {
+    document.getElementById('edit-d-schedule-mon-fri').value = profile.scheduleMonFri || '9:00 AM – 5:00 PM';
+  }
+  if (document.getElementById('edit-d-schedule-sat')) {
+    document.getElementById('edit-d-schedule-sat').value = profile.scheduleSat || '9:00 AM – 1:00 PM';
+  }
+  if (document.getElementById('edit-d-schedule-sun')) {
+    document.getElementById('edit-d-schedule-sun').value = profile.scheduleSun || 'Off';
+  }
 
   openModal('editDoctorProfileModal');
 }
 
 async function submitEditDoctorProfile() {
-  const name = document.getElementById('edit-d-name').value;
-  const specialty = document.getElementById('edit-d-specialty').value;
-  const degree = document.getElementById('edit-d-degree').value;
-  const exp = document.getElementById('edit-d-exp').value;
-  const fee = document.getElementById('edit-d-fee').value;
-  const license = document.getElementById('edit-d-license').value;
-  const hospital = document.getElementById('edit-d-hospital').value;
+  const name = document.getElementById('edit-d-name').value.trim();
+  const degree = document.getElementById('edit-d-degree').value.trim();
+  const exp = document.getElementById('edit-d-exp').value.trim();
+  const fee = document.getElementById('edit-d-fee').value.trim();
+  const license = document.getElementById('edit-d-license').value.trim();
+  const hospital = document.getElementById('edit-d-hospital').value.trim();
   const availability = document.getElementById('edit-d-availability').value;
+  const scheduleMonFri = document.getElementById('edit-d-schedule-mon-fri')?.value.trim() || '9:00 AM – 5:00 PM';
+  const scheduleSat = document.getElementById('edit-d-schedule-sat')?.value.trim() || '9:00 AM – 1:00 PM';
+  const scheduleSun = document.getElementById('edit-d-schedule-sun')?.value.trim() || 'Off';
 
+  // Notice: Core specialization is locked and cannot be changed during profile editing
   const bodyData = {
     name,
-    specialty,
     degree,
     exp,
     fee,
     license,
     hospital,
-    availability
+    availability,
+    scheduleMonFri,
+    scheduleSat,
+    scheduleSun
   };
 
   try {
@@ -4505,10 +4575,25 @@ function viewDoctorProfile(docId) {
     // Clear old event listener to prevent duplicate triggers
     const newBookBtn = bookBtn.cloneNode(true);
     bookBtn.parentNode.replaceChild(newBookBtn, bookBtn);
-    newBookBtn.addEventListener('click', () => {
-      closeModal('viewDocProfileModal');
-      openBookAppointmentModal(docId);
-    });
+
+    const isDocOffline = doc.availability === 'Offline' || doc.status === 'Offline';
+    if (isDocOffline) {
+      newBookBtn.disabled = true;
+      newBookBtn.textContent = '🔴 Doctor is Offline (Unavailable)';
+      newBookBtn.style.opacity = '0.6';
+      newBookBtn.style.cursor = 'not-allowed';
+      newBookBtn.style.background = '#64748b';
+    } else {
+      newBookBtn.disabled = false;
+      newBookBtn.textContent = 'Book Appointment';
+      newBookBtn.style.opacity = '1';
+      newBookBtn.style.cursor = 'pointer';
+      newBookBtn.style.background = '';
+      newBookBtn.addEventListener('click', () => {
+        closeModal('viewDocProfileModal');
+        openBookAppointmentModal(docId);
+      });
+    }
   }
 
   openModal('viewDocProfileModal');

@@ -55,15 +55,15 @@ export default function About() {
               </div>
               <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
                 <dt className="font-medium text-slate-900 w-32 flex-shrink-0">Health records</dt>
-                <dd>Notes, lab results, history — all in one place.</dd>
+                <dd>Notes, lab results, and history in one place.</dd>
               </div>
               <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
                 <dt className="font-medium text-slate-900 w-32 flex-shrink-0">Transparent pricing</dt>
                 <dd>Fee shown before you book. No surprises.</dd>
               </div>
               <div className="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
-                <dt className="font-medium text-slate-900 w-32 flex-shrink-0">24/7 emergency</dt>
-                <dd>Ambulance dispatch and ER coordination.</dd>
+                <dt className="font-medium text-slate-900 w-32 flex-shrink-0">Emergency guidance</dt>
+                <dd>For emergencies, contact local emergency services.</dd>
               </div>
             </dl>
           </div>

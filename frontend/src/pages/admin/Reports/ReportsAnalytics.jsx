@@ -105,9 +105,8 @@ export default function ReportsAnalytics({ syncTrigger }) {
       <body>
         <div class="header">
           <div class="logo-area">
-            <h1>🏥 MedXpert Healthcare & Multi-Specialty Hospital</h1>
-            <p>ISO 9001:2015 & NABH Accredited Telemedicine & Hospital Division</p>
-            <p>Sector 62, Institutional Area, HealthTech Corridor, New Delhi | Helpline: +91 1800-MED-XPERT</p>
+            <h1>MedXpert Healthcare</h1>
+            <p>Clinical and administrative report</p>
           </div>
           <div class="report-tag">
             <span class="badge">Official Clinical Record</span>

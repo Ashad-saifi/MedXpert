@@ -41,24 +41,19 @@ export default function Footer() {
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider">
-              Emergency
-            </h4>
+            <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider">Legal</h4>
             <div className="space-y-1">
-              <p className="text-xs text-slate-500 uppercase tracking-wider">Ambulance & Emergency</p>
-              <p className="text-lg font-bold text-slate-900">+91 1800 234 5678</p>
-              <p className="text-xs text-slate-500">Available 24/7</p>
-              <p className="text-xs text-slate-500">General: +91 011 2345 6789</p>
+              <a href="#privacy" className="block text-sm text-slate-600 hover:text-slate-900">Privacy Policy</a>
+              <a href="#terms" className="block text-sm text-slate-600 hover:text-slate-900">Terms and Conditions</a>
+              <p className="text-xs text-slate-500 pt-2">For a medical emergency, contact local emergency services.</p>
             </div>
           </div>
 
         </div>
 
         <div className="flex flex-col sm:flex-row justify-between items-center pt-6 text-xs text-slate-500 space-y-3 sm:space-y-0">
-          <p>© 2026 MedXpert. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} MedXpert. All rights reserved.</p>
           <div className="flex space-x-6">
-            <a href="#privacy" className="hover:text-slate-700">Privacy Policy</a>
-            <a href="#terms" className="hover:text-slate-700">Terms of Use</a>
           </div>
         </div>
 

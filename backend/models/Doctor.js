@@ -58,6 +58,18 @@ const doctorSchema = new mongoose.Schema({
         type: String,
         default: "Available Today"
     },
+    scheduleMonFri: {
+        type: String,
+        default: "9:00 AM – 5:00 PM"
+    },
+    scheduleSat: {
+        type: String,
+        default: "9:00 AM – 1:00 PM"
+    },
+    scheduleSun: {
+        type: String,
+        default: "Off"
+    },
     degree: {
         type: String,
         default: "MBBS, MD"

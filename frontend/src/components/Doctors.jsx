@@ -162,7 +162,7 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
         
         {/* Header Block */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700 uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700 uppercase tracking-wider">
             Verified Medical Specialists
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -170,7 +170,7 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
           </h2>
           <div className="h-1 w-16 bg-[#ff6b2c] mx-auto rounded-full" />
           <p className="text-base sm:text-lg text-slate-600">
-            Consult with top-ranked physicians, certified specialists, and surgeons dedicated to providing patient-first healthcare.
+            View specialist profiles and book an available consultation when a suitable appointment is listed.
           </p>
 
           {/* Active Search / Filter Indicator */}
@@ -199,8 +199,8 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
           )}
 
           {error && !hasActiveFilter && (
-            <div className="inline-flex items-center gap-2 text-xs text-amber-800 bg-amber-50/90 border border-amber-200/80 rounded-full px-4 py-1.5 shadow-sm mt-2">
-              <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <div className="inline-flex items-center gap-2 text-xs text-amber-800 bg-amber-50/90 border border-amber-200/80 rounded-md px-4 py-1.5 shadow-sm mt-2">
+              <span className="w-2 h-2 rounded-sm bg-amber-500"></span>
               <span className="font-semibold">Offline Mode Active</span>
               <span className="text-amber-400">•</span>
               <span className="font-normal text-amber-700">Displaying verified specialist directory</span>
@@ -251,10 +251,16 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
             {filteredDoctors.slice(0, 8).map((doc) => {
               const imageSrc = doc.profileImage || doc.image || null;
 
+              const isOffline = doc.availability === 'Offline' || doc.status === 'Offline' || doc.isOnline === false;
+
               return (
                 <div
                   key={doc.name || doc._id}
-                  className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300 group flex flex-col justify-between"
+                  className={`bg-white border rounded-2xl overflow-hidden shadow-sm transition-all duration-300 group flex flex-col justify-between ${
+                    isOffline
+                      ? 'border-slate-200 opacity-80'
+                      : 'border-slate-200/90 hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1'
+                  }`}
                 >
                   <div>
                     {/* Doctor portrait photo */}
@@ -267,24 +273,26 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
                           loading="lazy"
                         />
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-[#071120] to-blue-900 flex items-center justify-center">
+                        <div className="w-full h-full bg-[#405e56] flex items-center justify-center">
                           <span className="text-4xl text-white/90 font-bold">
                             {doc.name?.split(' ').map(n => n[0]).join('').slice(0, 2)}
                           </span>
                         </div>
                       )}
                       
-                      {/* Available Badge */}
-                      <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-semibold text-emerald-700 border border-emerald-200/60 shadow-sm flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>Available</span>
-                      </div>
+                      {/* Availability Badge */}
+                      {isOffline ? (
+                        <div className="absolute top-3 left-3 bg-red-50/95 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-bold text-red-700 border border-red-200/60 shadow-sm flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-sm bg-red-500"></span>
+                          <span>Offline</span>
+                        </div>
+                      ) : (
+                        <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-semibold text-emerald-700 border border-emerald-200/60 shadow-sm flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-sm bg-emerald-500"></span>
+                          <span>Available</span>
+                        </div>
+                      )}
 
-                      {/* Rating Badge */}
-                      <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-700 border border-slate-200/60 shadow-sm flex items-center gap-1">
-                        <StarIcon className="text-amber-500" />
-                        <span>{doc.rating || '4.9'}</span>
-                      </div>
                     </div>
 
                     {/* Card Body */}
@@ -320,13 +328,31 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
                   {/* Card Action Button */}
                   <div className="p-5 pt-0">
                     <button
-                      onClick={(e) => handleBookDoctor(e, doc)}
-                      className="w-full bg-[#071120] hover:bg-[#ff6b2c] text-white text-xs font-semibold py-2.5 rounded-lg shadow transition-colors duration-200 flex items-center justify-center gap-1.5"
+                      onClick={(e) => {
+                        if (isOffline) {
+                          e.preventDefault();
+                          alert(`Dr. ${doc.name} is currently Offline and unavailable for appointment booking.`);
+                          return;
+                        }
+                        handleBookDoctor(e, doc);
+                      }}
+                      disabled={isOffline}
+                      className={`w-full text-xs font-semibold py-2.5 rounded-lg shadow transition-colors duration-200 flex items-center justify-center gap-1.5 ${
+                        isOffline
+                          ? 'bg-slate-200 text-slate-500 cursor-not-allowed hover:bg-slate-200'
+                          : 'bg-[#071120] hover:bg-[#ff6b2c] text-white'
+                      }`}
                     >
-                      <span>Book Consultation</span>
-                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
+                      {isOffline ? (
+                        <span>Offline (Unavailable)</span>
+                      ) : (
+                        <>
+                          <span>Book Consultation</span>
+                          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                          </svg>
+                        </>
+                      )}
                     </button>
                   </div>
 

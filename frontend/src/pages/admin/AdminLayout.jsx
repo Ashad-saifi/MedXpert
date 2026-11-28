@@ -179,7 +179,7 @@ export default function AdminLayout({ onLogout }) {
 
   return (
     <AdminProtectedRoute>
-      <div className="flex min-h-screen bg-slate-100 font-sans text-slate-900 relative">
+      <div className="flex min-h-screen bg-[#f2f3ed] font-sans text-[#263b36] relative">
         {/* Real-time Floating Live Toast Alert */}
         {liveToast && (
           <div className="fixed top-5 right-5 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-start gap-3.5 max-w-sm animate-bounce">

@@ -50,6 +50,14 @@ export const createPaymentOrder = async (req, res) => {
             });
         }
 
+        // Prevent payment order if doctor is offline
+        if (doctor && (doctor.availability === "Offline" || doctor.status === "Offline")) {
+            return res.status(400).json({
+                success: false,
+                message: `Dr. ${doctor.name} is currently offline and unavailable for consultation booking. Please select an active doctor.`
+            });
+        }
+
         let patient = null;
         if (patientId) {
             patient = await Patient.findOne({

@@ -1,39 +1,51 @@
 import React from 'react';
+import Icon from './Icon.jsx';
 
 export default function HowItWorks() {
   const steps = [
     {
-      number: 1,
-      title: 'Search',
-      desc: 'Pick a specialty or search by name. Filter by location or video-only.',
+      number: '01',
+      title: 'Find Specialist',
+      gradient: 'bg-[#405e56]',
+      icon: 'search',
+      desc: 'Pick your required medical specialty or search by symptoms. Filter by live video availability or clinic visit.',
     },
     {
-      number: 2,
-      title: 'Choose a time',
-      desc: 'See real availability. Pick a slot that works for you — video or in-clinic.',
+      number: '02',
+      title: 'Select Slot',
+      gradient: 'bg-[#667b75]',
+      icon: 'calendar',
+      desc: 'Check open slots on the calendar and reserve the time you prefer.',
     },
     {
-      number: 3,
-      title: 'Consult',
-      desc: 'Join the video call or visit the clinic. Discuss symptoms, get a diagnosis.',
+      number: '03',
+      title: 'Consult Doctor',
+      gradient: 'bg-[#667b75]',
+      icon: 'doctor',
+      desc: 'Join the HD encrypted video consultation or walk in to the clinic. Discuss symptoms and receive expert medical care.',
     },
     {
-      number: 4,
-      title: 'Prescription & records',
-      desc: 'Digital prescription sent instantly. Notes and reports saved to your account.',
+      number: '04',
+      title: 'Digital Rx & Care',
+      gradient: 'bg-[#9a664d]',
+      icon: 'pill',
+      desc: 'Receive digital verifiable prescriptions instantly in your account, along with follow-up reminders and lab requisitions.',
     },
   ];
 
   return (
-    <section id="how-it-works" className="py-16 bg-slate-50 border-y border-slate-200">
+    <section id="how-it-works" className="py-20 bg-white border-y border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
-            How It Works
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold uppercase tracking-wider mb-3">
+            Seamless Patient Journey
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+            How MedXpert Works
           </h2>
           <p className="text-slate-600 text-base sm:text-lg">
-            Four steps. No waiting rooms. No paperwork.
+            Fast, digital, and completely hassle-free medical consultations in four simple steps.
           </p>
         </div>
 
@@ -41,15 +53,22 @@ export default function HowItWorks() {
           {steps.map((step) => (
             <div
               key={step.number}
-              className="bg-white border border-slate-200 rounded-lg p-6"
+              className="bg-white border border-slate-200/90 hover:border-sky-300 rounded-2xl p-6 shadow-xs hover:shadow-xl hover:shadow-sky-500/10 transition-all duration-200 group transform hover:-translate-y-1"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-10 h-10 rounded-lg bg-slate-100 text-slate-900 font-bold text-lg flex items-center justify-center flex-shrink-0">
-                  {step.number}
+              <div className="flex items-center justify-between mb-5">
+                <div className={`w-12 h-12 rounded-md ${step.gradient} text-white font-black text-lg flex items-center justify-center shadow-sm`}>
+                  <Icon name={step.icon} className="w-6 h-6" />
+                </div>
+                <span className="text-xs font-black text-slate-400 group-hover:text-sky-600 transition-colors">
+                  STEP {step.number}
                 </span>
-                <h3 className="text-lg font-semibold text-slate-900">{step.title}</h3>
               </div>
-              <p className="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">
+                {step.title}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {step.desc}
+              </p>
             </div>
           ))}
         </div>

@@ -160,16 +160,7 @@ export default function AdminLogin({ onLoginSuccess }) {
               />
               Remember me
             </label>
-            <a
-              href="#/forgot-password"
-              onClick={(e) => {
-                e.preventDefault();
-                alert('For security reasons, administrator password resets must be requested through system support or secure CLI.');
-              }}
-              className="text-cyan-400 hover:text-cyan-300 font-semibold"
-            >
-              Forgot password?
-            </a>
+            <span className="text-slate-400">Password reset requires administrator approval</span>
           </div>
 
           <button

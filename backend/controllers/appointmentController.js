@@ -51,6 +51,13 @@ const bookAppointment = async (req, res) => {
             return res.status(400).json({ error: "Invalid doctor selected" });
         }
 
+        // Check if doctor is Offline
+        if (doctor.availability === "Offline" || doctor.status === "Offline") {
+            return res.status(400).json({ 
+                error: `Dr. ${doctor.name} is currently offline and unavailable for appointment booking. Please select an active doctor.` 
+            });
+        }
+
         if (!patient) {
             return res.status(400).json({ error: "Invalid patient profile" });
         }

@@ -158,15 +158,13 @@ export default function TermsConditions() {
           </p>
           <ul className="list-disc list-inside text-slate-600 space-y-2 ml-4">
             <li>Email: legal@medxpert.com</li>
-            <li>Phone: +91 011 2345 6789</li>
-            <li>Address: 45 Medical Center Avenue, Sector 12, Delhi, India - 110001</li>
           </ul>
         </section>
       </main>
 
       <footer className="bg-slate-900 text-slate-300 py-8 border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-6 text-center text-sm">
-          <p>&copy; 2026 MedXpert Hospital Group. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} MedXpert. All rights reserved.</p>
         </div>
       </footer>
     </div>

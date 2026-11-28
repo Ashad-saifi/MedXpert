@@ -207,39 +207,6 @@ export default function LoginModal({ isOpen, onClose }) {
             </div>
           )}
 
-          {/* Demo Autofills */}
-          {!isSignUp && (
-            <div className="mb-6 bg-blue-50/50 border border-blue-100 rounded-xl p-3">
-              <p className="text-xs text-blue-800 font-bold mb-2">Autofill Demo Credentials:</p>
-              <div className="grid grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleAutofill('patient')}
-                  className="bg-white border border-blue-200 text-blue-700 font-bold py-1.5 px-2 rounded-lg text-2xs hover:bg-blue-50 transition-colors duration-150 text-center flex items-center justify-center gap-1.5"
-                >
-                  <PatientIcon />
-                  <span>Patient</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleAutofill('doctor')}
-                  className="bg-white border border-blue-200 text-blue-700 font-bold py-1.5 px-2 rounded-lg text-2xs hover:bg-blue-50 transition-colors duration-150 text-center flex items-center justify-center gap-1.5"
-                >
-                  <DoctorIcon />
-                  <span>Doctor</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleAutofill('admin')}
-                  className="bg-white border border-blue-200 text-blue-700 font-bold py-1.5 px-2 rounded-lg text-2xs hover:bg-blue-50 transition-colors duration-150 text-center flex items-center justify-center gap-1.5"
-                >
-                  <ShieldIcon />
-                  <span>Admin</span>
-                </button>
-              </div>
-            </div>
-          )}
-
           <form onSubmit={handleSubmit} className="space-y-4">
             
             {/* Role select */}

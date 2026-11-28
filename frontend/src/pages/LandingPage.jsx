@@ -6,7 +6,6 @@ import Services from '../components/Services.jsx';
 import HowItWorks from '../components/HowItWorks.jsx';
 import About from '../components/About.jsx';
 import WhyChooseUs from '../components/WhyChooseUs.jsx';
-import Testimonials from '../components/Testimonials.jsx';
 import Contact from '../components/Contact.jsx';
 import Footer from '../components/Footer.jsx';
 import PaymentGatewayModal from '../components/PaymentGatewayModal.jsx';
@@ -63,7 +62,7 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 flex flex-col justify-between selection:bg-[#ff6b2c] selection:text-white">
+    <div className="min-h-screen bg-[#f7f7f2] text-[#263b36] flex flex-col justify-between selection:bg-[#b96f50] selection:text-white">
       
       {/* 1. Desktop Dark Navigation Bar */}
       <Navbar
@@ -96,9 +95,6 @@ export default function LandingPage() {
 
         {/* 7. Why Choose Us Advantages */}
         <WhyChooseUs />
-
-        {/* 8. Patient Testimonials Reviews */}
-        <Testimonials />
 
         {/* 9. Contact Form & Direct Doctor Appointment Booking */}
         <Contact

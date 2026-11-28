@@ -66,10 +66,6 @@ export default function DoctorDetailsModal({ doctor, onClose, onApprove, onRejec
                 <span className="font-bold text-slate-800">{doctor.email}</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] font-semibold">Doctor Rating</span>
-                <span className="font-bold text-amber-600">⭐ {doctor.rating || '5.0'} / 5.0</span>
-              </div>
-              <div>
                 <span className="text-slate-400 block text-[10px] font-semibold">Verification Audit</span>
                 <span className="font-bold text-emerald-600">✓ MCI Registry Checked</span>
               </div>
