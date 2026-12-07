@@ -33,7 +33,7 @@ export default function Navbar({ onOpenLogin, onOpenRegister }) {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#f7f7f2]/95 backdrop-blur-none border-b border-[#d8ddd4]">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#dce7ea]">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
         <div className="flex items-center justify-between h-16">
           
@@ -43,11 +43,11 @@ export default function Navbar({ onOpenLogin, onOpenRegister }) {
             className="flex items-center gap-2 select-none group"
             aria-label="MedXpert Home"
           >
-            <div className="w-9 h-9 rounded-md bg-[#2f5148] flex items-center justify-center text-white font-black text-lg shadow-sm group-hover:bg-[#243f38] transition-colors">
+            <div className="w-9 h-9 rounded-xl bg-[#0f766e] flex items-center justify-center text-white font-black text-lg shadow-sm group-hover:bg-[#115e59] transition-colors">
               M
             </div>
-            <span className="text-2xl font-black text-[#40534e] tracking-tight">
-              Med<span className="text-[#a85e43] mx-0.5 text-lg font-black">X</span>pert
+            <span className="text-2xl font-black text-[#17343a] tracking-tight">
+              Med<span className="text-[#0f766e] mx-0.5 text-lg font-black">X</span>pert
             </span>
           </a>
 
@@ -57,7 +57,7 @@ export default function Navbar({ onOpenLogin, onOpenRegister }) {
                 key={link.name}
                 href={`#${link.target}`}
                 onClick={(e) => handleScrollTo(e, link.target)}
-                className="text-sm font-semibold text-[#526866] hover:text-[#0f766e] transition-colors duration-150 relative py-1 hover:after:w-full after:w-0 after:h-0.5 after:bg-[#0f766e] after:absolute after:bottom-0 after:left-0 after:transition-all"
+                className="text-sm font-semibold text-[#526a70] hover:text-[#0f766e] transition-colors duration-150 relative py-1 hover:after:w-full after:w-0 after:h-0.5 after:bg-[#0f766e] after:absolute after:bottom-0 after:left-0 after:transition-all"
               >
                 {link.name}
               </a>
@@ -67,14 +67,14 @@ export default function Navbar({ onOpenLogin, onOpenRegister }) {
           <div className="hidden md:flex items-center gap-3">
             <button
               onClick={handleLoginClick}
-              className="text-sm font-semibold text-[#31504d] hover:text-[#2f5148] px-4 py-2 rounded-md hover:bg-[#edf1eb] border border-[#d1d8ce] hover:border-[#bdcbbf] transition-colors"
+              className="text-sm font-semibold text-[#315a5d] hover:text-[#0f766e] px-4 py-2 rounded-lg hover:bg-[#f0f8f7] border border-[#d5e5e6] hover:border-[#a7d8d0] transition-colors"
             >
               Login
             </button>
 
             <button
               onClick={handleRegisterClick}
-              className="text-sm font-bold text-white bg-[#263f39] hover:bg-[#1d332e] px-5 py-2.5 rounded-md shadow-xs transition-colors"
+              className="soft-orange-button text-sm font-bold bg-[#0f766e] hover:bg-[#115e59] px-5 py-2.5 rounded-lg shadow-sm transition-colors"
             >
               Sign Up
             </button>
@@ -84,7 +84,7 @@ export default function Navbar({ onOpenLogin, onOpenRegister }) {
                 const el = document.getElementById('contact');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="text-sm font-bold text-white bg-[#a85e43] hover:bg-[#945139] px-5 py-2.5 rounded-md transition-colors"
+              className="text-sm font-bold text-white bg-[#0d9488] hover:bg-[#0f766e] px-5 py-2.5 rounded-lg transition-colors"
             >
               Book Appointment
             </button>
@@ -93,13 +93,13 @@ export default function Navbar({ onOpenLogin, onOpenRegister }) {
           <div className="md:hidden flex items-center gap-2">
             <button
               onClick={handleLoginClick}
-              className="text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 px-4 py-2 rounded-md"
+              className="text-sm font-semibold text-white bg-[#0f766e] hover:bg-[#115e59] px-4 py-2 rounded-lg"
             >
               Login
             </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-md text-slate-500 hover:text-slate-700 hover:bg-slate-100"
+              className="p-2 rounded-lg text-slate-500 hover:text-[#0f766e] hover:bg-[#edf7f6]"
               aria-label="Toggle menu"
             >
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -116,13 +116,13 @@ export default function Navbar({ onOpenLogin, onOpenRegister }) {
       </nav>
 
       {isOpen && (
-        <div className="md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-1">
+        <div className="md:hidden bg-white border-t border-[#dce7ea] px-4 py-4 space-y-1">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={`#${link.target}`}
               onClick={(e) => handleScrollTo(e, link.target)}
-              className="block px-3 py-2.5 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+              className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:text-[#0f766e] hover:bg-[#edf7f6]"
             >
               {link.name}
             </a>
@@ -133,7 +133,7 @@ export default function Navbar({ onOpenLogin, onOpenRegister }) {
                 setIsOpen(false);
                 handleLoginClick();
               }}
-              className="w-full text-sm font-medium text-slate-600 hover:text-slate-900 px-3 py-2.5 rounded-md hover:bg-slate-100 border border-slate-200 text-left"
+              className="w-full text-sm font-medium text-slate-600 hover:text-[#0f766e] px-3 py-2.5 rounded-lg hover:bg-[#edf7f6] border border-[#dce7ea] text-left"
             >
               Login
             </button>
@@ -142,7 +142,7 @@ export default function Navbar({ onOpenLogin, onOpenRegister }) {
                 setIsOpen(false);
                 handleRegisterClick();
               }}
-              className="w-full text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 px-4 py-2.5 rounded-md text-left"
+              className="soft-orange-button w-full text-sm font-semibold bg-[#0f766e] hover:bg-[#115e59] px-4 py-2.5 rounded-lg text-left"
             >
               Sign Up
             </button>
@@ -152,7 +152,7 @@ export default function Navbar({ onOpenLogin, onOpenRegister }) {
                 const el = document.getElementById('contact');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="w-full text-sm font-semibold text-white bg-orange-500 hover:bg-orange-600 px-4 py-2.5 rounded-md text-left"
+              className="w-full text-sm font-semibold text-white bg-[#0d9488] hover:bg-[#0f766e] px-4 py-2.5 rounded-lg text-left"
             >
               Book Appointment
             </button>

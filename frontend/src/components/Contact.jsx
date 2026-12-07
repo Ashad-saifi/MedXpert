@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiFetch } from '../utils/apiClient.js';
 
 export default function Contact({ selectedDoctor, onOpenPayment }) {
   const [formData, setFormData] = useState({
@@ -31,7 +32,7 @@ export default function Contact({ selectedDoctor, onOpenPayment }) {
     setError('');
     setLoading(true);
     try {
-      const response = await fetch('/api/contact', {
+      const response = await apiFetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),

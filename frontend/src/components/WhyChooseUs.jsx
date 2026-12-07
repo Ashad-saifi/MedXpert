@@ -6,43 +6,43 @@ export default function WhyChooseUs() {
     {
       title: 'Verified Doctors Only',
       icon: 'shieldCheck',
-      gradient: 'bg-[#405e56]',
+      gradient: 'bg-[#0f766e]',
       desc: 'Every specialist is board-certified, license-verified by national councils, and continuously peer-reviewed.',
     },
     {
       title: 'Real-Time Availability',
       icon: 'clock',
-      gradient: 'bg-[#9a664d]',
+      gradient: 'bg-[#14b8a6]',
       desc: 'View listed appointment slots and select the time that is available.',
     },
     {
       title: 'Your Records, Your Control',
       icon: 'records',
-      gradient: 'bg-[#667b75]',
+      gradient: 'bg-[#0d9488]',
       desc: 'Prescriptions, lab diagnostic reports, and visit notes are safely stored in your encrypted cloud account.',
     },
     {
       title: '100% Transparent Pricing',
       icon: 'lock',
-      gradient: 'bg-[#405e56]',
+      gradient: 'bg-[#0f766e]',
       desc: 'Clear upfront consultation fees before booking. No surprise clinic fees or hidden platform add-ons.',
     },
     {
       title: 'Video or In-Clinic Care',
       icon: 'doctor',
-      gradient: 'bg-[#667b75]',
+      gradient: 'bg-[#0d9488]',
       desc: 'Consult a listed specialist from home or visit the clinic in person when that option is available.',
     },
     {
       title: 'Emergency Guidance',
       icon: 'bell',
-      gradient: 'bg-[#9a664d]',
+      gradient: 'bg-[#14b8a6]',
       desc: 'Clear guidance for urgent situations and direct instructions to contact local emergency services.',
     },
   ];
 
   return (
-    <section className="py-20 bg-[#f7f8f4]">
+    <section className="py-20 bg-[#f2f8f8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center max-w-2xl mx-auto mb-14">

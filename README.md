@@ -139,6 +139,9 @@ npm run dev:backend   # Starts backend server (Port 5000)
 npm run dev:frontend  # Starts frontend server (Port 3000)
 ```
 
+### Mobile & iOS
+The frontend is an installable Progressive Web App (PWA). On Android, open the HTTPS site in Chrome and choose **Install app** or **Add to Home screen**. On iPhone or iPad, open it in Safari, tap **Share**, then **Add to Home Screen**. The app shell can open offline after it has loaded once; appointments, accounts, and other live medical data still require an internet connection.
+
 ### Step 3: Run Backend
 ```bash
 npm install

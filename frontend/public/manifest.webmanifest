@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "MedXpert",
+  "short_name": "MedXpert",
+  "description": "Book appointments and access MedXpert healthcare services.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fdfbf7",
+  "theme_color": "#2f6b4f",
+  "categories": ["health", "medical"],
+  "icons": [
+    {
+      "src": "/pwa-icons/medxpert-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-icons/medxpert-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { apiFetch } from '../../utils/apiClient.js';
 
 /**
  * AdminLogin Component
@@ -26,7 +27,7 @@ export default function AdminLogin({ onLoginSuccess }) {
     setLoading(true);
 
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await apiFetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, role: 'admin' })
@@ -73,24 +74,24 @@ export default function AdminLogin({ onLoginSuccess }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 relative overflow-hidden font-sans">
+    <div className="admin-login-screen min-h-screen bg-[#f0f7f7] flex items-center justify-center p-4 relative overflow-hidden font-sans">
       {/* Subtle Background Glows */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 max-w-md w-full shadow-2xl relative z-10 animate-fadeIn">
+      <div className="bg-white border border-[#dce7ea] rounded-3xl p-8 max-w-md w-full shadow-xl shadow-[#14363c]/10 relative z-10 animate-fadeIn">
         {/* Header Branding */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-500 text-white font-black text-2xl mb-3 shadow-lg shadow-blue-500/20">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#0f766e] to-[#2dd4bf] text-white font-black text-2xl mb-3 shadow-lg shadow-teal-500/20">
             X
           </div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight">
-            Med<span className="text-cyan-400">Xpert</span>
+          <h1 className="text-2xl font-extrabold text-[#17343a] tracking-tight">
+            Med<span className="text-[#0f766e]">Xpert</span>
           </h1>
-          <p className="text-xs uppercase tracking-widest font-bold text-slate-400 mt-1">
+          <p className="text-xs uppercase tracking-widest font-bold text-slate-500 mt-1">
             Healthcare Admin Portal
           </p>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-800 border border-slate-700 rounded-full text-[11px] font-semibold text-slate-300 mt-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#f1f7f8] border border-[#dce7ea] rounded-full text-[11px] font-semibold text-slate-600 mt-3">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
             Restricted Privilege Access Only
           </div>
@@ -110,7 +111,7 @@ export default function AdminLogin({ onLoginSuccess }) {
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
               Admin Email Address
             </label>
             <div className="relative">
@@ -121,13 +122,13 @@ export default function AdminLogin({ onLoginSuccess }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@medxpert.com"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#dce7ea] rounded-xl text-sm text-[#17343a] focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-[#0f766e] transition-all"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
               Password
             </label>
             <div className="relative">
@@ -138,7 +139,7 @@ export default function AdminLogin({ onLoginSuccess }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full pl-10 pr-10 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full pl-10 pr-10 py-2.5 bg-white border border-[#dce7ea] rounded-xl text-sm text-[#17343a] focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-[#0f766e] transition-all"
               />
               <button
                 type="button"
@@ -156,17 +157,17 @@ export default function AdminLogin({ onLoginSuccess }) {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-3.5 h-3.5 rounded bg-slate-800 border-slate-700 text-blue-600 focus:ring-blue-500"
+                className="w-3.5 h-3.5 rounded bg-white border-slate-300 text-[#0f766e] focus:ring-teal-500"
               />
               Remember me
             </label>
-            <span className="text-slate-400">Password reset requires administrator approval</span>
+            <span className="text-slate-500">Password reset requires administrator approval</span>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full mt-2 py-3 bg-gradient-to-r from-[#0f766e] to-[#14b8a6] hover:from-[#115e59] hover:to-[#0d9488] text-white font-bold text-sm rounded-xl shadow-lg shadow-teal-700/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading ? (
               <span className="inline-block w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin"></span>
@@ -176,9 +177,9 @@ export default function AdminLogin({ onLoginSuccess }) {
           </button>
         </form>
 
-        <div className="mt-6 pt-6 border-t border-slate-800/80 text-center text-xs text-slate-500 flex flex-col gap-2">
+        <div className="mt-6 pt-6 border-t border-[#e4edef] text-center text-xs text-slate-500 flex flex-col gap-2">
           <span>Enterprise Healthcare Management Architecture</span>
-          <a href="/medxpert.html" className="text-slate-400 hover:text-white transition-colors">
+          <a href="/medxpert.html" className="text-[#0f766e] hover:text-[#115e59] transition-colors">
             ← Switch to Patient & Doctor Portals
           </a>
         </div>

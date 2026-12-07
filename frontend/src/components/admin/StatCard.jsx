@@ -9,20 +9,20 @@ import Icon from '../Icon.jsx';
 export default function StatCard({ title, value, subtext, icon, trend, trendType = 'up', color = 'blue' }) {
   const colorMap = {
     blue: {
-      bg: 'from-[#587a72]/10 via-[#91aaa1]/5 to-[#7f9b91]/10',
-      text: 'text-[#587a72]',
-      border: 'border-[#ccd7cf]/80',
-      iconBg: 'bg-gradient-to-br from-[#587a72] to-[#7f9b91]',
+      bg: 'from-[#0f766e]/10 via-[#14b8a6]/5 to-[#2dd4bf]/10',
+      text: 'text-[#0f766e]',
+      border: 'border-[#cce5e1]/80',
+      iconBg: 'bg-gradient-to-br from-[#0f766e] to-[#14b8a6]',
       iconText: 'text-white',
-      hoverShadow: 'hover:shadow-[#587a72]/15',
+      hoverShadow: 'hover:shadow-[#0f766e]/15',
     },
     emerald: {
-      bg: 'from-[#718a67]/10 via-[#91a584]/5 to-[#a1ad8e]/10',
-      text: 'text-[#68785d]',
-      border: 'border-[#d0d6c5]/80',
-      iconBg: 'bg-gradient-to-br from-[#718a67] to-[#91a584]',
+      bg: 'from-[#0d9488]/10 via-[#2dd4bf]/5 to-[#99f6e4]/10',
+      text: 'text-[#0d766e]',
+      border: 'border-[#cce5e1]/80',
+      iconBg: 'bg-gradient-to-br from-[#0d9488] to-[#2dd4bf]',
       iconText: 'text-white',
-      hoverShadow: 'hover:shadow-[#718a67]/15',
+      hoverShadow: 'hover:shadow-[#0d9488]/15',
     },
     amber: {
       bg: 'from-amber-500/10 via-amber-500/5 to-orange-500/10',
@@ -33,12 +33,12 @@ export default function StatCard({ title, value, subtext, icon, trend, trendType
       hoverShadow: 'hover:shadow-amber-500/20',
     },
     indigo: {
-      bg: 'from-[#b96f50]/10 via-[#c98a69]/5 to-[#d0a17f]/10',
-      text: 'text-[#a96146]',
-      border: 'border-[#dfcbbd]/80',
-      iconBg: 'bg-gradient-to-br from-[#b96f50] to-[#c98a69]',
+      bg: 'from-[#115e59]/10 via-[#0f766e]/5 to-[#14b8a6]/10',
+      text: 'text-[#115e59]',
+      border: 'border-[#cce5e1]/80',
+      iconBg: 'bg-gradient-to-br from-[#115e59] to-[#0f766e]',
       iconText: 'text-white',
-      hoverShadow: 'hover:shadow-[#b96f50]/15',
+      hoverShadow: 'hover:shadow-[#115e59]/15',
     },
     rose: {
       bg: 'from-rose-500/10 via-rose-500/5 to-pink-500/10',
@@ -49,12 +49,12 @@ export default function StatCard({ title, value, subtext, icon, trend, trendType
       hoverShadow: 'hover:shadow-rose-500/20',
     },
     cyan: {
-      bg: 'from-cyan-500/10 via-cyan-500/5 to-teal-500/10',
-      text: 'text-cyan-600',
-      border: 'border-cyan-200/50',
-      iconBg: 'bg-gradient-to-br from-cyan-500 to-teal-500',
+      bg: 'from-[#14b8a6]/10 via-[#2dd4bf]/5 to-[#ccfbf1]/10',
+      text: 'text-[#0f766e]',
+      border: 'border-[#cce5e1]/80',
+      iconBg: 'bg-gradient-to-br from-[#14b8a6] to-[#0f766e]',
       iconText: 'text-white',
-      hoverShadow: 'hover:shadow-cyan-500/20',
+      hoverShadow: 'hover:shadow-[#14b8a6]/15',
     },
   };
 

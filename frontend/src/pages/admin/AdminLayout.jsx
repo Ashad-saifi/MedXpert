@@ -14,7 +14,7 @@ import AdminSettings from './Settings/AdminSettings.jsx';
 import SecurityLogs from './Security/SecurityLogs.jsx';
 import AdminProtectedRoute from '../../components/admin/AdminProtectedRoute.jsx';
 import ErrorBoundary from '../../components/admin/ErrorBoundary.jsx';
-import { apiFetch } from '../../utils/apiClient.js';
+import { apiFetch, getWebSocketUrl } from '../../utils/apiClient.js';
 
 /**
  * AdminLayout Component
@@ -64,8 +64,7 @@ export default function AdminLayout({ onLogout }) {
     // Real-Time WebSocket Synchronization Listener
     let ws;
     const connectWS = () => {
-      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const wsUrl = `${protocol}//${window.location.hostname}:5000`;
+      const wsUrl = getWebSocketUrl();
       
       try {
         ws = new WebSocket(wsUrl);
@@ -179,7 +178,7 @@ export default function AdminLayout({ onLogout }) {
 
   return (
     <AdminProtectedRoute>
-      <div className="flex min-h-screen bg-[#f2f3ed] font-sans text-[#263b36] relative">
+      <div className="admin-workspace flex min-h-screen bg-[#f4f8fa] font-sans text-[#17343a] relative">
         {/* Real-time Floating Live Toast Alert */}
         {liveToast && (
           <div className="fixed top-5 right-5 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-start gap-3.5 max-w-sm animate-bounce">

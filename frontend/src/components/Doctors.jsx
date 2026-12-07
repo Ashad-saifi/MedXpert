@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { apiFetch, getWebSocketUrl } from '../utils/apiClient.js';
 
 /**
  * Doctors Component
@@ -50,7 +51,7 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
 
   const fetchDoctors = async () => {
     try {
-      const res = await fetch('/api/doctors');
+      const res = await apiFetch('/api/doctors');
       if (!res.ok) throw new Error('API error');
       const data = await res.json();
       if (Array.isArray(data)) {
@@ -76,12 +77,7 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
 
     const connectWebSocket = () => {
       try {
-        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        const wsHost = (window.location.port === '5173' || window.location.port === '3000')
-          ? `${window.location.hostname}:5000`
-          : window.location.host;
-        
-        ws = new WebSocket(`${protocol}//${wsHost}`);
+        ws = new WebSocket(getWebSocketUrl());
 
         ws.onopen = () => {
           ws.send(JSON.stringify({ type: 'register', role: 'public', userName: 'LandingVisitor' }));
@@ -168,7 +164,7 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Meet Our Medical Professionals
           </h2>
-          <div className="h-1 w-16 bg-[#ff6b2c] mx-auto rounded-full" />
+          <div className="h-1 w-16 bg-[#0f766e] mx-auto rounded-full" />
           <p className="text-base sm:text-lg text-slate-600">
             View specialist profiles and book an available consultation when a suitable appointment is listed.
           </p>
@@ -178,7 +174,7 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
             <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
               <span className="text-xs text-slate-500 font-medium">Active Filter:</span>
               {filterSpecialty && (
-                <span className="inline-flex items-center gap-1 bg-orange-50 text-[#ff6b2c] border border-orange-200 text-xs font-semibold px-3 py-1 rounded-full">
+                <span className="inline-flex items-center gap-1 bg-teal-50 text-[#0f766e] border border-teal-200 text-xs font-semibold px-3 py-1 rounded-full">
                   Specialty: {filterSpecialty}
                 </span>
               )}
@@ -225,7 +221,7 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
         ) : filteredDoctors.length === 0 ? (
           /* Empty Search Results / No Doctors in DB */
           <div className="text-center py-16 bg-slate-50 border border-slate-200/80 rounded-2xl p-8 max-w-lg mx-auto">
-            <div className="w-14 h-14 rounded-full bg-orange-100 text-[#ff6b2c] flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+            <div className="w-14 h-14 rounded-full bg-teal-100 text-[#0f766e] flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
               {hasActiveFilter ? <SearchIcon /> : <DoctorIcon />}
             </div>
             <h3 className="text-lg font-bold text-slate-800">
@@ -239,7 +235,7 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
             {hasActiveFilter && onClearFilter && (
               <button
                 onClick={onClearFilter}
-                className="bg-[#ff6b2c] hover:bg-[#f25a1b] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-all"
+                className="bg-[#0f766e] hover:bg-[#115e59] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-all"
               >
                 Reset Search Filters
               </button>
@@ -273,7 +269,7 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
                           loading="lazy"
                         />
                       ) : (
-                        <div className="w-full h-full bg-[#405e56] flex items-center justify-center">
+                        <div className="w-full h-full bg-[#0f766e] flex items-center justify-center">
                           <span className="text-4xl text-white/90 font-bold">
                             {doc.name?.split(' ').map(n => n[0]).join('').slice(0, 2)}
                           </span>
@@ -298,7 +294,7 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
                     {/* Card Body */}
                     <div className="p-5 space-y-3">
                       <div>
-                        <span className="text-xs font-bold text-[#ff6b2c] tracking-wide uppercase">
+                        <span className="text-xs font-bold text-[#0f766e] tracking-wide uppercase">
                           {doc.specialty}
                         </span>
                         <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-900 transition-colors mt-0.5">
@@ -340,7 +336,7 @@ export default function Doctors({ filterSpecialty = '', filterLocation = '', onC
                       className={`w-full text-xs font-semibold py-2.5 rounded-lg shadow transition-colors duration-200 flex items-center justify-center gap-1.5 ${
                         isOffline
                           ? 'bg-slate-200 text-slate-500 cursor-not-allowed hover:bg-slate-200'
-                          : 'bg-[#071120] hover:bg-[#ff6b2c] text-white'
+                          : 'bg-[#103f3d] hover:bg-[#0f766e] text-white'
                       }`}
                     >
                       {isOffline ? (

@@ -1,7 +1,8 @@
 // MedXpert Core Application JavaScript
+import { API_BASE_URL } from './utils/apiClient.js';
+import './registerServiceWorker.js';
 
-// Base API configuration (proxied via Vite server)
-const API_BASE = '/api';
+const API_BASE = `${API_BASE_URL}/api`;
 
 function getAvatarImage(profileImage, name, gender) {
   if (profileImage) return profileImage;
@@ -1155,6 +1156,12 @@ let speechRecognitionInstance = null;
 let isHandRaised = false;
 
 function getSignalingUrl() {
+  if (API_BASE_URL) {
+    const backendUrl = new URL(API_BASE_URL);
+    backendUrl.protocol = backendUrl.protocol === 'https:' ? 'wss:' : 'ws:';
+    return backendUrl.origin;
+  }
+
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
   const hostname = window.location.hostname || 'localhost';
   // In Vite dev mode (3000 or 5173), WebSocket is served on backend 5000

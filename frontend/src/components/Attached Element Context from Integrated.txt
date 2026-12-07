@@ -1,0 +1,125 @@
+Attached Element Context from Integrated Browser
+
+Element: div.icon
+
+URL: http://localhost:3000/medxpert.html
+
+HTML Path: div#landing.landing > div.land-hero > div.role-cards > div#btn-doctor-login.role-card > div.icon
+
+Outer HTML:
+```html
+<div class="icon">👨‍⚕️</div>
+```
+
+Dimensions:
+- top: 171px
+- left: 331px
+- width: 181px
+- height: 83px
+
+CSS:
+```css
+*, ::before, ::after { --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ; }
+*, ::before, ::after { box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */ }
+.role-card .icon { font-size: 2.8rem;
+  margin-bottom: 1rem; }
+
+/* Pseudo-elements */
+::before, ::after { --tw-content: ''; }
+::selection { background: #2f6b4f;
+    color: #ffffff; }
+
+/* Inherited */
+.role-card { cursor: pointer; text-align: center; color: var(--text) }
+#landing .role-card { color: #293840 }
+.land-hero { text-align: center }
+.landing { color: var(--text) }
+#landing.landing { color: #2c3933 }
+body { font-family: 'DM Sans', sans-serif; color: var(--text) }
+body { color: #2c3933; font-family: 'Inter', sans-serif }
+.font-sans { font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" }
+.font-sans { font-family: 'Inter', sans-serif !important }
+html, :host { line-height: 1.5; tab-size: 4 }
+
+/* Resolved values */
+border: 0px solid rgb(229, 231, 235);
+background-attachment: scroll;
+background-clip: border-box;
+background-color: rgba(0, 0, 0, 0);
+background-image: none;
+background-origin: padding-box;
+background-position-x: 0%;
+background-position-y: 0%;
+background-repeat: repeat;
+background-size: auto;
+box-sizing: border-box;
+color: rgb(41, 56, 64);
+cursor: pointer;
+display: block;
+font-family: Inter, sans-serif;
+font-feature-settings: normal;
+font-size: 44.8px;
+height: 67.2px;
+line-height: 67.2px;
+margin-bottom: 16px;
+tab-size: 4;
+text-align: center;
+unicode-bidi: isolate /*UA*/;
+width: 181.062px;
+
+/* CSS variables */
+--text: #2c3933;
+```

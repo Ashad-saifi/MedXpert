@@ -13,7 +13,7 @@ import PaymentGatewayModal from '../components/PaymentGatewayModal.jsx';
 /**
  * LandingPage component
  * Primary desktop healthcare landing experience:
- * - Dark high-contrast header & hero matching reference design
+ * - Light, teal-accented header and specialist search
  * - Live specialist discovery & interactive search filtering
  * - How It Works 4-step workflow
  * - Full specialties directory & verified medical staff
@@ -62,7 +62,7 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f7f2] text-[#263b36] flex flex-col justify-between selection:bg-[#b96f50] selection:text-white">
+    <div className="public-site min-h-screen bg-[#f4f8fa] text-[#17343a] flex flex-col justify-between selection:bg-[#0f766e] selection:text-white">
       
       {/* 1. Desktop Dark Navigation Bar */}
       <Navbar

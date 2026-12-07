@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { apiFetch } from '../utils/apiClient.js';
 
 /**
  * LoginModal Component
@@ -86,14 +87,14 @@ export default function LoginModal({ isOpen, onClose }) {
       let res;
       if (isSignUp) {
         // Sign Up
-        res = await fetch('/api/users/register', {
+        res = await apiFetch('/api/users/register', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email, password, phone, role }),
         });
       } else {
         // Sign In
-        res = await fetch('/api/auth/login', {
+        res = await apiFetch('/api/auth/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password, role }),

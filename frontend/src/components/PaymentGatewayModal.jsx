@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiFetch } from '../utils/apiClient.js';
 
 /**
  * PaymentGatewayModal Component - Humanized & Medical-Grade Checkout
@@ -78,7 +79,7 @@ export default function PaymentGatewayModal({
     setCheckoutError('');
     setOrder(null);
     try {
-      const res = await fetch('/api/payments/create-order', {
+      const res = await apiFetch('/api/payments/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -183,7 +184,7 @@ export default function PaymentGatewayModal({
     setCheckoutError('');
     setProcessing(true);
     try {
-      const res = await fetch('/api/payments/verify', {
+      const res = await apiFetch('/api/payments/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -252,21 +253,21 @@ export default function PaymentGatewayModal({
         </button>
 
         {/* LEFT COLUMN: Humanized Medical Consultation Summary */}
-        <div className="w-full md:w-5/12 md:min-h-0 md:overflow-y-auto bg-gradient-to-br from-[#071324] via-[#0c1f3b] to-[#081527] p-6 sm:p-7 text-white flex flex-col justify-between relative overflow-hidden">
+        <div className="w-full md:w-5/12 md:min-h-0 md:overflow-y-auto bg-gradient-to-br from-[#103f3d] via-[#115e59] to-[#0f766e] p-6 sm:p-7 text-white flex flex-col justify-between relative overflow-hidden">
           {/* Subtle Ambient Background Gradients */}
           <div className="absolute top-0 right-0 w-72 h-72 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#ff6b2c]/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-72 h-72 bg-teal-300/15 rounded-full blur-3xl pointer-events-none" />
 
           <div>
             {/* MedXpert Pay Header */}
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#ff6b2c] to-amber-500 flex items-center justify-center font-black text-white text-base shadow-lg shadow-orange-500/25">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0d9488] to-[#2dd4bf] flex items-center justify-center font-black text-white text-base shadow-lg shadow-teal-500/25">
                   X
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-lg font-black tracking-tight">Med<span className="text-[#ff6b2c]">X</span>pert</span>
+                    <span className="text-lg font-black tracking-tight">Med<span className="text-[#5eead4]">X</span>pert</span>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       Demo Checkout
@@ -289,7 +290,7 @@ export default function PaymentGatewayModal({
                     )}
                   </div>
                   {/* Online / Active Badge */}
-                  <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-[#0c1f3b] rounded-full" title="Doctor is active for consultation" />
+                  <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-[#115e59] rounded-full" title="Doctor is active for consultation" />
                 </div>
 
                 <div className="min-w-0 flex-1">
@@ -297,7 +298,7 @@ export default function PaymentGatewayModal({
                     <h4 className="font-bold text-sm text-white truncate">{doctor?.name || 'Dr. Uma Prajapati'}</h4>
                     <span className="text-blue-400 text-xs shrink-0" title="Verified Specialist">✓</span>
                   </div>
-                  <p className="text-xs text-[#ff8a50] font-semibold">{doctor?.specialty || 'Radiology & Imaging'}</p>
+                  <p className="text-xs text-[#99f6e4] font-semibold">{doctor?.specialty || 'Radiology & Imaging'}</p>
                   <p className="text-[11px] text-slate-300 flex items-center gap-1 mt-0.5 truncate">
                     <span>🏥</span> {doctor?.hospital || 'City Medical Center, New Delhi'}
                   </p>
@@ -349,7 +350,7 @@ export default function PaymentGatewayModal({
                   <span className="text-[10px] text-emerald-400">✓ No hidden convenience charges</span>
                 </div>
                 <div className="text-right">
-                  <span className="text-2xl font-black text-[#ff7a3d]">
+                  <span className="text-2xl font-black text-[#5eead4]">
                     ₹{currentTotal}
                   </span>
                 </div>
@@ -393,12 +394,12 @@ export default function PaymentGatewayModal({
                   value={promoInput}
                   onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
                   disabled={promoApplied || loadingOrder}
-                  className="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#ff6b2c] transition-all uppercase"
+                  className="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#5eead4] transition-all uppercase"
                 />
                 <button
                   type="submit"
                   disabled={promoApplied || loadingOrder || !promoInput.trim()}
-                  className="bg-white/15 hover:bg-[#ff6b2c] disabled:opacity-50 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-colors whitespace-nowrap"
+                  className="bg-white/15 hover:bg-[#0d9488] disabled:opacity-50 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-colors whitespace-nowrap"
                 >
                   {promoApplied ? 'Applied ✓' : 'Apply'}
                 </button>
@@ -426,7 +427,7 @@ export default function PaymentGatewayModal({
         </div>
 
         {/* RIGHT COLUMN: Payment Channels & Interactions */}
-        <div className="w-full md:w-7/12 md:min-h-0 md:overflow-y-auto p-6 sm:p-7 flex flex-col justify-between bg-slate-50/70">
+        <div className="w-full md:w-7/12 md:min-h-0 md:overflow-y-auto p-6 sm:p-7 flex flex-col justify-between bg-[#f4f8fa]">
 
           {/* STEP 1: CHECKOUT SCREEN */}
           {step === 'checkout' && (
@@ -857,7 +858,7 @@ export default function PaymentGatewayModal({
                   type="button"
                   onClick={handleInitiatePayment}
                   disabled={processing || loadingOrder || !order}
-                  className={`w-full bg-[#405e56] hover:bg-[#344e47] text-white font-bold text-sm py-3.5 px-4 rounded-md transition-colors flex items-center justify-center gap-2 ${
+                  className={`w-full bg-[#0f766e] hover:bg-[#115e59] text-white font-bold text-sm py-3.5 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 ${
                     processing || loadingOrder || !order ? 'opacity-70 cursor-not-allowed' : ''
                   }`}
                 >
@@ -998,7 +999,7 @@ export default function PaymentGatewayModal({
                   href={`/api/payments/${completedPayment.paymentId}/receipt`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-[#071324] hover:bg-[#ff6b2c] text-white font-bold py-3 rounded-xl text-xs shadow-md transition-all flex items-center justify-center gap-2"
+                  className="w-full bg-[#0f766e] hover:bg-[#115e59] text-white font-bold py-3 rounded-xl text-xs shadow-md transition-all flex items-center justify-center gap-2"
                 >
                   <span>📄 Download Receipt (PDF)</span>
                 </a>

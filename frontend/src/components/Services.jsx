@@ -6,70 +6,70 @@ export default function Services() {
     {
       title: 'Cardiology',
       icon: 'heart',
-      gradient: 'bg-[#405e56]',
+      gradient: 'bg-[#0f766e]',
       badge: 'bg-rose-50 text-rose-700 border-rose-200',
       desc: 'Heart conditions, coronary blockages, arrhythmias, and comprehensive cardiac screening.',
     },
     {
       title: 'Radiology & Imaging',
       icon: 'records',
-      gradient: 'bg-[#667b75]',
+      gradient: 'bg-[#0d9488]',
       badge: 'bg-sky-50 text-sky-700 border-sky-200',
       desc: 'High-res Digital X-Rays, 128-slice CT scans, 3T MRI, and precision ultrasound diagnoses.',
     },
     {
       title: 'Neurology',
       icon: 'brain',
-      gradient: 'bg-[#667b75]',
+      gradient: 'bg-[#0d9488]',
       badge: 'bg-slate-50 text-slate-700 border-slate-200',
       desc: 'Complex neurological disorders, spine injuries, epilepsy management, and stroke response.',
     },
     {
       title: 'Dental Care',
       icon: 'sparkle',
-      gradient: 'bg-[#405e56]',
+      gradient: 'bg-[#0f766e]',
       badge: 'bg-teal-50 text-teal-700 border-teal-200',
       desc: 'Painless dental surgery, root canals, cosmetic orthodontics, and routine clinical hygiene.',
     },
     {
       title: 'ICU (Intensive Care)',
       icon: 'shield',
-      gradient: 'bg-[#405e56]',
+      gradient: 'bg-[#0f766e]',
       badge: 'bg-blue-50 text-blue-700 border-blue-200',
       desc: 'Hemodynamic monitoring, ventilator support, and bedside critical care.',
     },
     {
       title: 'Emergency Medicine',
       icon: 'bell',
-      gradient: 'bg-[#9a664d]',
+      gradient: 'bg-[#14b8a6]',
       badge: 'bg-amber-50 text-amber-700 border-amber-200',
       desc: 'Immediate trauma response, instant clinical triage, advanced life support, and rapid resuscitation.',
     },
     {
       title: 'Orthopedics',
       icon: 'bone',
-      gradient: 'bg-[#667b75]',
+      gradient: 'bg-[#0d9488]',
       badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
       desc: 'Bone fracture repair, robotic joint replacements, sports injuries, and reconstructive surgery.',
     },
     {
       title: 'Pediatrics',
       icon: 'users',
-      gradient: 'bg-[#405e56]',
+      gradient: 'bg-[#0f766e]',
       badge: 'bg-pink-50 text-pink-700 border-pink-200',
       desc: 'Comprehensive child healthcare, immunization tracking, growth milestones, and pediatric care.',
     },
     {
       title: 'Dermatology',
       icon: 'sparkle',
-      gradient: 'bg-[#667b75]',
+      gradient: 'bg-[#0d9488]',
       badge: 'bg-slate-50 text-slate-700 border-slate-200',
       desc: 'Clinical skin therapy, chronic allergy diagnosis, cosmetic dermatology, and dermato-surgery.',
     },
   ];
 
   return (
-    <section id="services" className="py-20 bg-[#f7f8f4] border-y border-[#e1e5dc] relative">
+    <section id="services" className="py-20 bg-[#f2f8f8] border-y border-[#dce7ea] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <div className="text-center max-w-2xl mx-auto mb-14">
